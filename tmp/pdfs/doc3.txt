@@ -1,0 +1,585 @@
+
+--- PDF PAGE 1 ---
+ 
+Proceeding 
+Symposium of Literature, Culture, and Communication (SYLECTION)   
+Vol. 05, No. 01, 2026. pp. 111-120 
+   
+DOI: 10.12928/sylection.v5i1.22974                            https://sylection.uad.ac.id             sylection@fsbk.uad.ac.id  
+Voices of the North: An AI-Assisted Crowdsourcing 
+Framework for Multimodal Documentation of Northern 
+Malay Dialects 
+Musyrifah Mahmod 1*, Azizi Ab. Aziz 2, Mashetoh Abd. Mutalib 3, Yusniza Yaakob 4  
+1,2 School of Computing, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah. Malaysia 
+3,4 School of Languages, Civilisation and Philosophy, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah. Malaysia 
+1 musyrifah@uum.edu.my*; 2 aziziaziz@uum.edu.my; 3mashetoh@uum.edu.my; 4yusniza@uum.edu.my  
+*Correspondent email author: musyrifah@uum.edu.my  
+ 
+ 
+ABSTRACT 
+ 
+ 
+ 
+Article History 
+Received 2026/09/28 
+Accepted 2026/10/20 
+Publish    2026/10/6 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Keywords 
+Crowdsourcing; 
+Artificial Intelligence; 
+Dialectology; 
+Language Documentation; 
+Malay Dialects. 
+ 
+ 
+ 
+ Northern Malay (Melayu Utara ) dialects are an important part of 
+Malaysia’s linguistic and cultural heritage, yet much of their 
+documentation remains scattered, small -scale, and heavily text-based. 
+Such approaches create a particular problem for dialect research 
+because written forms alone cannot adequately capture pronunciation, 
+phonological variation, intonation, and contextual use. The challenge 
+is further complicated by the limited representation of dialectal and 
+under-resourced language varieties in contemporary language 
+technologies. This paper therefore proposes Voices of the North, an AI-
+assisted crowdsourcing framework for the multimodal documentation 
+of Northern Mal ay dialects. The framework brings community 
+knowledge, computational support, and linguistic expertise into a 
+single documentation process. Community members contribute dialect 
+words and expressions together with meanings, examples of use, 
+pronunciation re cordings, and geographical information. AI supports 
+early-stage processing through speech transcription, similarity and 
+duplicate detection, text normalization, semantic comparison, and 
+preliminary categorization. It does not determine what constitutes valid 
+dialect data; meaning, pronunciation, contextual suitability, regional 
+usage, and cultural accuracy remain subject to expert linguistic 
+validation. The framework is organized around six connected 
+components: c ommunity contribution, crowdsourcing and data 
+management, AI -assisted processing, expert linguistic validation, a 
+multimodal dialect repository, and knowledge application. Kedah 
+dialect is proposed as the initial context for prototype development and 
+evaluation. By preserving written form alongside voice, meaning, 
+context, and place, the framework treats a dialect entry as a situated 
+linguistic record rather than an isolated lexical item. The resulting 
+repository is intended to support linguistic research, education, cultural 
+heritage initiatives, geolinguistic visualization, tourism, and future 
+language technologies. 
+ 
+ 
+ ©2026 The Author(s) 
+This is an open access article under the  CC BY-SA 4.0 license. 
+ 
+ 
+ 
+ 
+ 
+  
+1. Introduction  
+A dialect is more than a different way of saying the same thing. It carries traces of place, history, 
+social relationships, mobility, and the everyday experiences of its speakers. Documenting a dialect 
+therefore involves more than identifying vocabulary di fferences. It also requires attention to 
+pronunciation, how meanings shift across situations, and how communities understand expressions. 
+
+
+--- PDF PAGE 2 ---
+112 Proceeding SYLECTION  e-ISSN 2964-2817 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+In Malaysia, Northern Malay (Melayu Utara) dialects remain a strong marker of regional identity and 
+cultural heritage. Yet their documentation is still uneven. Existing studies have described important 
+lexical, phonological, syntactic, pragmatic, and geographical features, but much of this knowledge 
+remains scattered across relatively small studies and text-centred records. Written documentation can 
+preserve a dialect word's form, but it may not fully capture how it sounds, where it is used, or what it 
+means in a particular social setting. For dialects in which spoken form is central to identity and 
+meaning, text alone preserves only part of the linguistic picture. 
+This limitation becomes clearer when the existing body of work on Northern Malay dialects is 
+considered. (Omar, 2021) places Northern varieties within the broader development of the Malay 
+language, while more recent studies show that lexical meaning is closely tied to context and local 
+usage (Mutalib et al., 2024; Yop Othman et al., 2024). Research on Hulu Kedah further demonstrates 
+that phonological patterns are an important part of the linguistic character of local varieties (Ghani & 
+Hasrah, 2025; Hamid & Aman, 2014 ; Hasrah & Ghani, 20 24). Geolinguistic studies add another 
+dimension by showing that dialect variation is also shaped by location, mobility, and contact between 
+communities (Jalaluddin et al., 2017; Mohamed Sultan & Jamil, 2019; Salit et al., 2024). Together, 
+these studies provide a strong foundation for understanding Northern Malay variation. At the same 
+time, they show that current knowledge often comes from specific locations, selected linguistic 
+features, and relatively small datasets. The challenge remains bringing these different forms of 
+evidence together in a way that can grow continuously with actual community use. 
+Digital crowdsourcing offers a practical way to address this limitation. Rather than relying only on 
+researcher-led collection, a digital platform can let speakers contribute words, expressions, examples 
+of use, pronunciation, and ge ographical information. Projects such as Common Voice demonstrate 
+that community participation can generate large -scale multilingual speech resources (Ardila et al., 
+2020), while smartphone -based dialect studies show how digital tools can support geographically 
+distributed language collection (Dharra et al., 2017). This makes crowdsourcing particularly attractive 
+for dialect documentation because it can widen participation and capture language as it is used across 
+different communities. However, the same openness that makes crowdsourcing useful also creates a 
+new problem. Community -generated data may cont ain duplicate entries, inconsistent spelling, 
+uncertain meanings, uneven recording quality, or unclear regional attribution. As a result, the 
+challenge is no longer simply collecting more dialect data, but organizing, screening, and preserving 
+those contributions without losing the variation that makes them valuable. This is where AI can play 
+a supporting role. Contemporary large language models (LLMs) such as BERT and GPT demonstrate 
+AI's ability to process language at scale  (Brown et al., 2020 ; Devlin et al., 2019 ), making them 
+potentially useful for handling large volumes of community-generated data. AI can assist with tasks 
+such as speech transcription, similarity and duplicate detection, text normalization, semantic 
+comparison, and preliminary categorization. Yet this support has clear limits. Natural language 
+processing still underrepresents linguistic diversity, especially non -standard and under -resourced 
+varieties (Joshi et al., 2020). A system trained mainly on standard or high-resource language cannot 
+be assumed to recognize local pronunciation, spelling, semantic nuance, or usage with the same 
+reliability. For this reason, AI should not determine what counts as valid dialect data. Its role is better 
+understood as assisting early processing, while linguistic experts remain responsible for validating 
+meaning, pronunciation, regional use, and cultural appropriateness. 
+These challenges highlight a research gap at the intersection of linguistics, community-based data 
+collection, and artificial intelligence. To address this gap, this paper proposes Voices of the North, a 
+preliminary AI-assisted crowdsourcing framework for the multimodal documentation of Northern 
+Malay dialects. The framework comprises four core elements: community -based contribution, AI-
+assisted processing, expert linguistic validation, and a multimoda l dialect repository. In this study, 
+multimodal documentation refers primarily to the systematic preservation of written forms and audio 
+recordings, supplemented by semantic information, contextual usage, geographical metadata, and 
+validation records. Thes e interconnected data enable dialectal forms to be examined not only as 
+isolated lexical items but also in relation to their pronunciation, meaning, usage, and geographical 
+distribution. Kedah Malay is proposed as the initial focus for prototype development and evaluation, 
+with Alor Setar, Baling, and Sik serving as potential geographical contexts for examining local 
+variation. Although the initial implementation focuses on Kedah Malay, the framework is 
+conceptually designed to accommodate future extensions to other Northern Malay varieties.  
+
+--- PDF PAGE 3 ---
+e-ISSN 2964-2817 Proceeding SYLECTION 113 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+The primary objective is therefore not merely to expand the collection of dialectal vocabulary, but 
+to establish a structured and context-sensitive documentation process that preserves how dialects are 
+pronounced, interpreted, and used within their respective communities. The remainder of this paper is 
+structured as follows. Section 2 defines the theoretical framework for Northern Malay dialects and 
+crowdsourcing. Section 3 introduces methods involved in developing a pro posed system. Section 
+4presents preliminary findings, and Section 5 provides concluding remarks.  
+2. Theoretical Framework  
+2.1. Northern Malay Dialects as Situated Linguistic Data 
+Northern Malay dialects constitute a form of situated linguistic data in which pronunciation, 
+vocabulary, meaning, and usage are shaped by geographical location, social interaction, and local 
+cultural practices. Previous research on Northern Malay dialects shows that vocabulary alone cannot 
+explain local language variation  based on regions  alone (as shown in Figure 1 ). For example, the 
+Alor Setar region has a sharp glottal stop (-aq) and clear nasal ( -ang) sounds, while in Baling /Sik 
+region, instead of using the northern glottal stop, they use the East Coast -o or -e rules.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1. Distribution of Kedah Malay language (in blue / cyan). 
+Also, different studies have examined specific linguistic features in depth, and together they reveal 
+how closely dialect use is tied to context, social relationships, place, and speech patterns. For example, 
+(Sultan et al., 2011) examine interrogative structure in a Kedah variety, while (Jamil & Yusof, 2015) 
+show how deixis reflects social relationships in Kedah speech.  Lexical studies further show that 
+meaning is not always fixed at the word level. For instance, (Yop Othman et al., 2024) examine the 
+lexical item tik in Northern Malay and show how its interpretation depends on the context of use, 
+while (Mutalib et al., 2024) similarly highlight the role of conceptual and contextual meaning in Kedah 
+subdialect usage. 
+These findings have direct implications for digital documentation. If context shapes dialect 
+meaning, then a digital record should preserve more than a word and its definition. It should also retain 
+information about pronunciation, example use, location, and contextual meaning wherever possible. 
+This is especially important in Hulu Kedah, where research has documented distinctive phonological 
+patterns and historically conservative features (Ghani & Hasrah, 2025; Hamid & Aman, 2014; Hasrah 
+& Ghani, 2024). A resource that records only written form may therefore preserve some linguistic 
+evidence while overlooking the spoken and contextual features that give the variety its character. The 
+challenge, however, is not only deciding what to preserve. It is also about finding a practical way to 
+collect this richer dialect data from a sufficiently broad range of speakers. This is where community-
+based digital participation becomes especially relevant. 
+2.2 Crowdsourcing as a Mechanism for Community-Based Documentation 
+Documenting dialects across places and communities is difficult when data collection relies mainly 
+on small groups of participants. Crowdsourcing offers another way to reach a wider group of speakers. 
+Malaysia 
+Indonesia  
+Thailand  
+
+--- PDF PAGE 4 ---
+114 Proceeding SYLECTION  e-ISSN 2964-2817 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+Through a digital platform, community members can contribute dialect words and expressions, their 
+meanings, examples of use, pronunciation recordings, and information about where they are used. 
+This gives speakers a more active role in documenting the language they use in everyday lif e. The 
+value of crowdsourcing for language documentation is already evident in existing projects. For 
+example, Common Voice collects volunteer-contributed voice recordings to build multilingual speech 
+resources (Ardila et al., 2020). The English Dialects App uses mobile technology to collect dialect 
+data from speakers in different geographical areas (Dharra et al., 2017). Both examples show how 
+digital platforms can reach more speakers and gather language data from a wider range of locations 
+than smaller studies typically can. However, having a digital platform does not automatically mean 
+people will contribute. Earlier studies by (Mahmod et al., 2017) and (Musyrifah Mahmod & Hassan, 
+2020) show that motivation and trust can influence participation in crowdsourcing. People need a 
+reason to contribute and to feel confident in the platform they are contributing to. The same issue 
+applies to dialect documentation. A platform such as Voices of the North depends on speakers being 
+willing to share their knowledge, pronunciation, and local expressions. Their participation is what 
+allows the collection to grow beyond what a research team could gather on its own. Figure 2 shows 
+basic steps taken to ca pture related datasets needed for the Voices of the North  Crowdsourcing 
+platform. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2. The Voices of the North Crowdsourcing Framework (diagram generated by Gemini Notebook) 
+Crowdsourcing can also help reveal differences within the dialect itself. For example, speakers 
+from two areas may contribute the same word but pronounce it differently, use it in different 
+situations, or give slightly different meanings. These differences are not necessarily errors. They may 
+reflect genuine variation between places or communities. Capturing these differences is one reason 
+community contributions can be valuable for documenting the Northern Malay dialect. At the same 
+time, we cannot accept community contributions without review. The same entry may be submitted 
+several times, spellings may differ, meanings may be unclear, audio recordings may be difficult to 
+hear, or the location attached to an entry may be inaccurate. A larger collection is useful only if the 
+data is also reliable. Crowdsourcing in Voices of the North  therefore broadens data collection, not 
+replacing linguistic expertise. Community members contribute what they know, while the team later 
+checks and validates the submitted data before adding it to the dialect repository. As the number of 
+contributions grows, however, reviewing and organizing them manually becomes increasingly 
+difficult. This is where AI can provide useful support, which is discussed in the next section. 
+2.3 AI as a Supporting Tool for Linguistic Validation 
+As community contributions grow, checking every submission manually becomes harder. This is 
+where AI can be useful. In Voices of the North , AI does not decide whether a dialec t word, 
+pronunciation, or meaning is correct. Instead, it supports the early stages of processing by helping to 
+organize and compare the data. Language models such as Encoder-only (BERT), Decoder-only (GPT, 
+Claude) and Encoder-Decoder (BART) have shown that AI can process large amounts of language 
+data efficiently (Brown et al., 2020; Devlin et al., 2019). In this framework, AI can assist with audio 
+transcription, duplicate detection, comparing similar entries, text normalization, and preliminary 
+grouping of submissions for further review. For example, several contributors may submit the same 
+
+
+--- PDF PAGE 5 ---
+e-ISSN 2964-2817 Proceeding SYLECTION 115 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+dialect word using slightly different spellings. AI can identify these entries as potentially related and 
+group them for closer review. It may also compare a spoken recording with the written form or flag 
+an entry that appears different from similar submissions. These tasks help reduce repetitive checking 
+and let experts focus on cases that require closer linguistic attention. 
+This supporting role aligns with recent work by Aziz and colleagues on human-centered intelligent 
+systems, where AI supports analysis and decisio n-making while human judgement (Human-in-the-
+Loop / HITL) remains central (Aziz et al., 2025). By using this approach, a human actively participates 
+in the operation, training, supervision, or decision-making cycle of an automated or AI system. At the 
+core of HITL design is "confidence routing ”, which requires having human experts to check every 
+inefficient AI output . A mechanism is needed to route between automated processing and human 
+review based on confidence scores  (as depicted in Figure 3). Confidence -based routing branches 
+processing based on confidence scores (0–1) assigned to AI outputs. A typical threshold design uses 
+three tiers. For example, a confidence score of 0.85 or above triggers " auto-approval", and the AI's 
+output becomes the result as -is. Alternatively, a confidence score of 0.50 –0.84 triggers "human 
+review". The AI presents AI-generated results, which human experts then verify and correct.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 3. Human-in-the-Loop (HITL) Human Oversight Approach 
+This approach begins with data labelling and training, where humans annotate, clean, or select 
+complex training data to help machine learning models learn nuances and reduce bias. As the system 
+runs, active supervision and review take over, allowing human operators to review outputs, handle 
+edge cases, or approve actions before execution. Finally, through interruption and control, middleware 
+tools in automated agent workflows can pause execution when a high-risk action is proposed, waiting 
+for a human to approve, edit, or reject the choice. The same principle is important in dialect 
+documentation. AI can help manage data volume, but it should not become the final authority on what 
+counts as a valid dialect fo rm. This limitation is especially important for Northern Malay dialects.  
+(Joshi et al., 2020 ) show that many languages and language varieties remain underrepresented in 
+natural language processing research.  
+Local pronunciation, word choice, and meaning may differ from standard Malay, so an AI system 
+may mishear a pronunciation, treat a valid local spelling as an error, or suggest a standard form that 
+removes an important dialect feature. In such cases, what appears to be an error to the system may be 
+meaningful linguistic variation. For this reason, human experts make final linguistic decisions. AI can 
+transcribe, compare, organize, and flag possible issues, while experts confirm meaning, pronunciation, 
+regional use, and cultural appropriateness. In this way, AI reduces the pr ocessing burden without 
+replacing the knowledge needed to preserve dialect accurately. This distinction also leads naturally to 
+the next part of the framework. If both written and spoken forms carry important linguistic 
+information, then the system must pr eserve more than text alone. This is why multimodal 
+documentation becomes an important part of Voices of the North. 
+2.4 Multimodal Documentation of Dialect 
+If dialect is to be documented as it is spoken and used, text alone is not enough. In Voices of the 
+North, each contribution will therefore be recorded in more than one form. The main forms are text 
+and audio, supported by information about meaning, context, location, and expert validation. A 
+complete entry may include a dialect word or expression, its meaning, an example of use, a 
+
+
+--- PDF PAGE 6 ---
+116 Proceeding SYLECTION  e-ISSN 2964-2817 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+pronunciation recording, where it is used, and whether it has been reviewed by an expert.  Text and 
+audio each contribute something different. Written text makes dialect data easier to search, compare, 
+and organize. However, spelling alone cannot fully show how a word sounds or captures differences 
+in pronunciation, rhythm, and intonation. Audio preserves these spoken features. This is especially 
+important in Northern Malay dialects, where phonological differences shape local language variation 
+(Hamid & Aman, 2014 ; Hasrah & Ghani, 2024 ). At the same time, audio without written form, 
+meaning, or context is difficult to interpret and reuse. Keeping text and audio together therefore gives 
+a more complete record of the dialect. 
+A representative example illustrates the importance of multimodal data in dialect documentation. 
+Speakers from different geographical locations may use the same written dialect while exhibiting 
+distinct pronunciation patterns. Documentation based solely on written representations may therefore 
+create ambiguous phonetic variation across localities. By recording pronunciation alongside 
+geographical information, such variation can be preserved as a legitimate feature of dialectal diversity 
+rather than misclassified as linguistic error. Furthermore, multimodal data provides a richer evidential 
+basis for AI-assisted processing and analysis. For instance, audio recordings can be transcribed and 
+cross-referenced with written entries, while geographical metadata enables subsequent analyses of 
+dialect distribution and regional variation. Nevertheless, the application of AI introduces several 
+limitations. Automatic speech recognition may inaccurately interpret local pronunciation, while text 
+normalization procedures may inadvertently replace valid dialectal forms with standard Malay 
+equivalents. To mitigate these risks, the proposed framework retains textual, audio, and contextual 
+information as interconnected records, enabling linguistic experts to examine the evidence and 
+validate the appropriateness of individual forms. These considerations inform the design of the 
+preliminary Voices of the North  framework. The following section describes the conceptualization 
+and integration of these elements into the initial framework proposed in this study. 
+3.  Method 
+3.1.  Preliminary Framework Development 
+This paper presents the preliminary development of the Voices of the North framework, rather than 
+the completed study. At this stage, the work focuses on developing the framework's initial structure 
+from the issues identified in Northern Malay dialect documentation and the literature discussed in 
+Section 2. The framework therefo re represents an early conceptual outcome that will guide later 
+development and evaluation.  The development of the proposed framework began by identifying 
+several needs that repeatedly emerged from the literature. Documenting the Northern Malay dialect 
+requires more than written words because pronunciation, meaning, context, and location also shape 
+how a dialect is used. Collecting this information across different communities also requires a practical 
+way for speakers to contribute their own linguistic kno wledge. Crowdsourcing provides this wider 
+channel for participation, while a structured data -management process helps collect, organise, and 
+store the submitted material. 
+The growing volume and variety of community contributions further increase the need f or 
+computational support. The preliminary framework therefore introduces AI -assisted processing, 
+including automatic speech recognition, duplicate and similarity detection, text normalization, and 
+preliminary grouping of related entries. Large language models (LLMs) may also support semantic 
+comparison by helping identify submissions with similar meanings or contextual use. These functions 
+assist with early processing, but they do not determine whether a dialect form is linguistically valid. 
+The framework t herefore keeps expert linguistic validation as a separate, essential component. 
+Linguistic experts review meaning, pronunciation, regional use, and contextual suitability before the 
+system accepts a contribution as validated dialect data. Their feedback ma y also support later 
+refinement of the AI-assisted processing component. 
+The validated information then forms part of a multimodal dialect corpus, where the system keeps 
+text and audio together with meaning, context, location, and validation information. T he corpus 
+provides the basis for later knowledge applications, including research, education, cultural heritage, 
+geolinguistic mapping, and possible future AI/ LLM development. Bringing these needs together 
+produced six connected components of the preliminary Voices of the North framework: community 
+contribution, crowdsourcing and data management, AI -assisted processing, expert linguistic 
+
+--- PDF PAGE 7 ---
+e-ISSN 2964-2817 Proceeding SYLECTION 117 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+validation, a multimodal dialect corpus, and knowledge application. The next section presents the 
+resulting framework and explains how these components work together. At this stage, the framework 
+remains conceptual. The study has not yet completed prototype development, community data 
+collection, expert validation, or empirical evaluation. These activities will take place in later stages of 
+the wider research. The study will use the Kedah dialect as the initial context to develop and refine 
+the framework before potentially extending it to other Northern Malay varieties. 
+4.0 Preliminary Framework and Discussion 
+At this preliminary stage, the main outcome is the proposed Voices of the North framework. The 
+framework brings together the six components identified during the development process into one 
+connected structure for collecting, processing, validating, preserving, and usi ng Northern Malay 
+dialect data. It should be understood as an initial conceptual framework rather than a completed or 
+empirically tested model. 
+4.1 The Voices of the North Framework 
+Figure 4 presents the preliminary Voices of the North  framework, which brings together six 
+interrelated components within a single documentation process. These components are community 
+contribution, crowdsourcing and data management, AI -assisted processing, expert linguistic 
+validation, multimodal dialect co rpus, and knowledge application. Rather than functioning as 
+isolated stages, they support one another in building a richer, more reliable record of Northern Malay 
+dialect use. 
+Figure 4. The Voices of the North Framework (diagram generated by Gemini Notebook) 
+The process begins with community contribution, placing speakers at the centre of dialect 
+documentation. Contributors provide dialect words or expressions together with supporting 
+information such as meaning, examples of use, pronunciation, context, and location. Crowdsourcing 
+suits this role because it lets language data be gathered from a wider, more geographically distributed 
+group of speakers, as shown in large -scale community speech initiatives and mobile dialect studies 
+(Ardila et al., 2020; Dharra et al., 2017 ). The crowdsourcing platform then gathers, organizes, and 
+stores these submissions, creating a structured foundation for subsequent processing and review. The 
+next component introduces AI-assisted processing. Here, computational tools support tasks such as 
+automatic speech recognition, duplicate and similarity detection, text normalization, and preliminary 
+grouping of related submissions. Large language models (LLMs) may also assist with semantic 
+comparison by identifying entries that appear to share similar meanings or occur in related contexts. 
+Such uses are consistent with the broader capacity of contemporary language models to process and 
+compare language at scale (Brown et al., 2020; Devlin et al., 2019). At the same time, NLP resources 
+still represent linguistic diversity unevenly, particularly non-standard and under-resourced varieties 
+(Joshi et al., 2020). AI therefore remains a supporting mechanism rather than a linguistic authority.  
+
+
+--- PDF PAGE 8 ---
+118 Proceeding SYLECTION  e-ISSN 2964-2817 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+Expert linguistic validation reinforces that distinction. Linguistic experts review e ach 
+contribution's meaning, pronunciation, regional use, and contextual suitability. They also determine 
+whether differences between submissions represent genuine dialect variation, alternative forms, or 
+inaccurate information. This is particularly importa nt for Northern Malay dialects, where previous 
+work has documented substantial phonological and regional variation (Mohammad Khairulanwar 
+Abdul Ghani & Mohd Tarmizi Hasrah, 2024, 2025; Norfazila Ab. Hamid & Rahim Aman, 2014). 
+Expert judgement therefore protects linguistic accuracy while preserving meaningful local variation. 
+Once validated, the contribution becomes part of the multimodal dialect corpus. The corpus retains 
+text and audio alongside meaning, context, location, and validation information, keeping each entry 
+connected to how it is “actually” spoken and used. This approach matters because written form alone 
+cannot fully preserve pronunciation and phonological differences, while audio without text and 
+context is hard to interpret and reuse. Keeping  these elements together produces a more complete 
+linguistic record.  
+A simple example illustrates how the components interact. One contributor may submit a Kedah 
+dialect expression together with its meaning, an example sentence, an audio recording, and th e 
+location where it is commonly used. Another contributor may later submit a similar expression with 
+a different spelling or pronunciation. AI can flag entries as potentially related, while an LLM may 
+help compare their meanings or example sentences. A linguistic expert can then determine whether 
+the difference reflects regional variation, an alternative form, or an inaccurate submission. The 
+validated record retains the written form, pronunciation, context, and location within the corpus, 
+preserving the va riation rather than removing it through standardisation. The final component is 
+knowledge application. The validated corpus can support linguistic research, education, cultural 
+heritage, geolinguistic mapping, and future language technologies. Geolinguistic research on Malay 
+dialects has already shown the value of geographical information in understanding how language 
+variation is distributed across space (Nor Hashimah Jalaluddin et al., 2017; Fazal Mohamed Mohamed 
+Sultan & Amir Imran Jamil, 2019; Siti Nur Izzaty Salit et al., 2024). The multimodal corpus may also 
+provide useful data for future NLP or LLM development, particularly for Northern Malay varieties 
+that remain less visible in current digital language resources. The strength of the Voices of the North 
+framework therefore lies in the relationships between its components. Community members 
+contribute local knowledge, digital tools help manage and process the data, linguistic experts protect 
+the integrity of the record, and the multimodal corpus preserves validated dialect knowledge for wider 
+use. Through this integration, the framework offers a structured and responsible approach to 
+documenting dialect as a living form of language rather than as a static collection of words. 
+5. Conclusion 
+Northern Malay dialects preserve valuable linguistic, cultural, historical, and geographical 
+knowledge that cannot be fully represented through written records alone. Variations in 
+pronunciation, vocabulary, meaning, and usage across localities such as Alor Setar, Baling, and Sik 
+highlight the need for systematic documentation that captures audio, phonetic transcription, 
+contextual meaning, geographical information, and community knowledge. However, crowdsourced 
+documentation presents challenges involving d ata consistency, recording quality, transcription 
+accuracy, dialectal variation, and validation. This paper proposes Voices of the North, a preliminary 
+AI-assisted crowdsourcing framework for addressing these challenges through six interconnected 
+components: community contribution, structured data management, AI and Large Language Model 
+(LLM)-assisted processing, expert linguistic validation, multimodal corpus development, and 
+knowledge application. The framework combines community -generated linguistic evid ence with 
+computational assistance and expert review to support traceable, contextualized, and geographically 
+informed dialect documentation. AI is intended to facilitate data processing and analysis rather than 
+replace speakers' knowledge or linguistic expertise. As a conceptual proposal, the framework has not 
+yet been empirically validated. Future work will develop a functional prototype using Kedah dialect 
+as the initial context, focusing on Alor Setar, Baling, and Sik. Evaluation will examine data 
+completeness, transcription accuracy, expert agreement, usability, community participation, and 
+processing efficiency. Ultimately, Voices of the North seeks to establish a sustainable, community -
+centred approach to preserving Northern Malay linguistic diversity while ensuring that technological 
+innovation remains accountable to the speakers and experts who safeguard this knowledge. 
+
+--- PDF PAGE 9 ---
+e-ISSN 2964-2817 Proceeding SYLECTION 119 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+6. Acknowledgement 
+The authors would like to express their sincere appreciation to Universiti Utara Malaysia for 
+providing the academic environment and institutional support that facilitated the development of this 
+research. The authors also gratefully acknowledge the valuable contributions of their respective fields 
+of expertise in computing, artificial intelligence, Malay linguistics, and dialect studies, which 
+informed the development of the proposed Voices of the North framework. Special thanks are 
+extended to all individuals and parties whose knowledge, insights, and support have contributed to the 
+conceptual development of this study. Their contributions are greatly appreciated. 
+ 
+Author 
+Contributions 
+: Dr Musyrifah Mahmod contributed to the conceptualisation of the study, 
+development of the AI -assisted crowdsourcing framework and preparation of the 
+manuscript. Assoc. Prof. Dr Azizi Ab. Aziz contributed to the AI and information 
+technology aspects of the framework, including the integration of  AI and large 
+language model support within the proposed process. Assoc. Prof. Dr Mashetoh Abd. 
+Mutalib and Dr Yusniza Yaakub contributed their expertise in Malay language and 
+Kedah dialect, particularly in strengthening the linguistic, contextual, and dia lect 
+validation components of the framework. All authors contributed to reviewing and 
+refining the manuscript and approved the final version. 
+Funding 
+Statement 
+: This research received no external funding.  
+Conflict of 
+Interest 
+: The authors declare that they have no conflicts of interest. 
+Ethics 
+Approval 
+ 
+ 
+: Not applicable at this stage. This paper presents the preliminary conceptual 
+development of the Voices of the North framework and does not report data collected 
+from human participants. Ethics approval and informed consent will be obtained, 
+where required, before the later stages involving community participation, expert 
+validation, and empirical evaluation. 
+Declaration of 
+AI 
+: AI-assisted tools were used to support language editing and improve the clarity and 
+readability of the manuscript. All AI -generated suggestions were reviewed and 
+verified by the authors, who take full responsibility for the accuracy, originality, and 
+integrity of the final manuscript. 
+7. References 
+Ardila, R., Branson, M., Davis, K., Kohler, M., & Weber, G. (2020). Common voice: A massively-
+multilingual speech corpus. Proceedings of the Twelfth Language Resources and Evaluation 
+Conferences. https://aclanthology.org/2020.lrec-1.520/ 
+Aziz, A. A., Mukhtar, N. H., & Husni, H. (2025). A Cognitive Computational Agent Model-Driven 
+Approach for Intelligent Caregiver Support Analysis  (pp. 497 –504). 
+https://doi.org/10.1007/978-3-031-97578-3_45 
+Brown, T., Mann, B., Ryder, N., & Amodei, D. (2020). Language models are few -shot learners. 
+Advances in Neural Computation and Language. https://doi.org/10.48550/arXiv.2005.14165 
+Devlin, J., Chang, M. -W., Lee, K., & Toutanova, K. (2019). BERT: Pre -training of Deep 
+Bidirectional Transformers for Language Understanding. Proceedings of the 2019 Conference 
+of the No rth American Chapter of the Association for Computational Linguistics: Human 
+Language Technologies, Volume 1 (Long and Short Papers) , 4171 –4186. 
+https://doi.org/10.18653/v1/N19-1423 
+Dharra, R., Talwar, S., Singh, Y., Gupta, R., Cirillo, J. D., Pandey, A. K., Kulharia, M., & Mehta, P. 
+K. (2017). Rational design of drug -like compounds targeting Mycobacterium marinum MelF 
+protein. PLOS ONE, 12(9), e0183060. https://doi.org/10.1371/journal.pone.0183060 
+Ghani, M. K. A., & Hasrah, M. T. (2025). Sejarah Fonologi Dialek Melayu Hulu Kedah. Jurnal 
+Bahasa. http://jurnal.dbp.my/index.php/jurnalbahasa/article/view/9091 
+
+--- PDF PAGE 10 ---
+120 Proceeding SYLECTION  e-ISSN 2964-2817 
+ Vol. 05, No. 01, 2026. pp. 111-120 
+Musyrifah Mahmod (Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal…) 
+Hamid, N. A., & Aman, R. (2014). Proses pemanjangan vokal dalam dialek Hulu Sik Kedah: Satu 
+penerapan teori fonologi generatif model non -linear. In E-Bangi: Journal of S ocial Sciences. 
+academia.edu. https://www.academia.edu/download/55871638/195-205_dialek_sik.pdf 
+Hasrah, M. T., & Ghani, M. K. A. (2024). Konsonan Beraspirasi dalam Dialek Melayu Semenanjung 
+Malaysia: Tinjauan di Baling, Kedah. Jurnal Bahasa . 
+http://jurnal.dbp.my/index.php/jurnalbahasa/article/view/8952 
+Jalaluddin, N. H., Abdul Halim, M. H., Radzi, H., & Kasdan, J. (2017). Penyebaran Dialek Melayu 
+Di Langkawi: Analisis Geolinguistik (The Distribution of Malay Dialects in Langkawi: A 
+Geolinguistic Analysis). GEMA Online® Journal of Language Studies , 17(4). 
+https://doi.org/10.17576/gema-2017-1704-11 
+Jamil, N. S., & Yusof, M. (2015). Analisis Deiksis Dialek Kedah. GEMA Online Journal of 
+Language Studies, 15(01), 163–187. https://doi.org/10.17576/GEMA-2015-1501-10 
+Joshi, P., Santy, S., Budhiraja, A., Bali, K., & Choudhury, M. (2020). The State and Fate of Linguistic 
+Diversity and Inclusion in the NLP World. Proceedings of the 58th Annual Meeting of the 
+Association for Computational Linguistics , 6282–6293. https://doi.org/10.18653/v1/2020.acl-
+main.560 
+Mahmod, M, Na’in, N., Ahmad, R., Chit, S. C., & Habbal, A. (2017). Interlinked motivation model 
+to use mobile crowdsourcing platforms among low -income citizens. In Pertanika Journal of 
+Science & Technology.  
+Mahmod, Musyrifah, & Hassan, H. (2020). Spatial Crowdsourcing: Opportunities and Challenges in 
+Motivating Malaysian Women’s participation in Gig Economy. 2020 IEEE Conference on E -
+Learning, e -Management and e -Services (IC3e) , 76 –81. 
+https://doi.org/10.1109/IC3e50159.2020.9288436 
+Mohamed Sultan, F. M., & Jamil, A. I. (2019). Variasi leksikal dialek Melayu di negeri Kedah: 
+Kajian geolinguistik. Malaysian Journal of Society and Space , 15(4). 
+https://doi.org/10.17576/geo-2019-1504-02 
+Mutalib, M. A., Isam, H., Mansor, M., & Yaakub, Y. (2024). Pengkonsepsian Makna Kata Kerja 
+dalam Subdialek Kedah. Jurnal Bahasa . 
+https://jurnal.dbp.my/index.php/jurnalbahasa/article/view/9015 
+Omar, A. H. (2021). Susur Galur Bahasa Melayu cetakan kedua. Kuala Lumpur: Dewan Bahasa dan 
+Pustaka Kementrian Pendidikan Malaysia. https://lms.dpk.kepriprov.go.id/opac/detail/p98mr 
+Salit, S. N. I., Radzi, H., & Hamzah, S. N. (2024). Pengekalan dan peralihan dialek di Baling, Kedah: 
+kajian GIS. In International Journal of Malay Alam and Tamadun Malayu .  
+https://doi.org/10.17576/jatma-2024-1203-05) 
+Sultan, F. M. M., Ahmad, Z., & Jalaluddin, N. H. (2011). Kata soal bila dalam dialek Kedah Melayu 
+Baling: Satu analisis sintaksis. In GEMA OnlineTM Journal of Language Studies. academia.edu. 
+https://www.academia.edu/download/50818407/62.pdf 
+Yop Othman, Z. H., Sha’ri, S. N., Abdul Aziz, A. Y., & Husain, S. ( 2024). Komponen Makna 
+Leksikal “Tik” dalam Bahasa Melayu Dialek Utara. International Journal of Language 
+Education and Applied Linguistics, 14(2), 81–91. https://doi.org/10.15282/ijleal.v14i2.11122 
+ 

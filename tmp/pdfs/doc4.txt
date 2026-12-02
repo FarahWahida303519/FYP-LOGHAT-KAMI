@@ -1,0 +1,2601 @@
+
+--- PDF PAGE 1 ---
+ 
+ 
+ 
+STIZK3993 ACADEMIC PROJECT 1 
+Project Design 
+ 
+ 
+ 
+ 
+ 
+ 
+Project Title: 
+Voices of the North : An AI-Assisted Crowdsourcing 
+System For Documenting Kedah Malay Dialect 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Student Name : FARAH WAHIDA BINTI AHMAD FAIZU 
+Matric Number  : 303519 
+Supervisor : DR MUSYRIFAH BINTI MAHMOD 
+ 
+
+--- PDF PAGE 2 ---
+ 
+ 
+Table Of Contents 
+1 INTRODUCTION................................................................................................................. 1 
+1.1 PURPOSE ..................................................................................................................................... 1 
+1.2 SCOPE .......................................................................................................................................... 2 
+1.3 DEFINITIONS, ACRONYMS AND ABBREVIATIONS .......................................................... 3 
+2 GENERAL DESCRIPTION ................................................................................................ 4 
+2.1 SYSTEM FUNCTION ................................................................................................................. 4 
+2.2 USER ............................................................................................................................................ 5 
+2.3 GENERAL CONSTRAINTS ....................................................................................................... 5 
+2.4 ASSUMPTIONS AND DEPENDENCIES .................................................................................. 6 
+3  REQUIREMENT ................................................................................................................. 8 
+3.1 REQUIREMENT GATHERING TECHNIQUES ....................................................................... 9 
+3.3 FUNCTIONAL REQUIREMENTS ........................................................................................... 11 
+3.4 NON-FUNCTIONAL REQUIREMENTS ................................................................................. 15 
+3.5 USE CASE MODEL .................................................................................................................. 19 
+3.5.1 USE CASE SPECIFICATION .............................................................................. 27 
+3.6 CLASS DIAGRAM .................................................................................................................... 36 
+3.6.1 LIST OF CLASSES .............................................................................................. 38 
+3.6.2 DESCRIPTION OF CLASSES ............................................................................. 39 
+3.6.3 CLASS RELATIONSHIPS ................................................................................... 40 
+3.6.4 EXPLANATION OF RELATIONSHIPS ............................................................. 42 
+3.7 ERD DIAGRAM ........................................................................................................................ 43 
+3.7.1 DATABASE TABLE DESCRIPTION ................................................................. 45 
+3.7.2 DESCRIPTION OF TABLE ATTRIBUTES ........................................................ 46 
+3.7.3 TABLE RELATIONSHIPS .................................................................................. 47 
+3.7.4 EXPLANATION OF THE MAIN RELATIONSHIPS ........................................ 48 
+3.7.5 PRIMARY KEY AND FOREIGN KEY SUMMARY ......................................... 49 
+ 
+
+--- PDF PAGE 3 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+1 
+1 INTRODUCTION 
+This document specifies the requirements and proposed design of Loghat  Kami, a web-based 
+system developed under the Voices of the North project to document and preserve the Kedah 
+Malay dialect. The system integrates community contributions, AI -assisted preliminary 
+screening of textual submissions, language expert verificatio n and a structured digital dialect 
+corpus. It aims to provide a functional platform that supports the collection and preservation of 
+authentic Kedah Malay vocabulary, contextual meanings, example sentences and associated 
+pronunciation recordings. 
+1.1 PURPOSE 
+The purpose of Loghat Kami is to provide a digital platform for documenting and preserving 
+the Kedah Malay dialect as part of Malaysia's linguistic and cultural heritage. The system aims 
+to address the need for a more organised approach to collecting dialect information from local 
+communities, as traditional documentation may not always capture the different ways words 
+are pronounced, understood and used in everyday communication. 
+ 
+To achieve this, Loghat  Kami brings together community contributions, AI -assisted 
+preliminary screening and language expert verification in one platform. This approach allows 
+local speakers to share their dialect knowledge while using AI to support the initial checking 
+of submitted information. Language experts then review and validate the contributions to help 
+ensure that the original meanings, expressions and regional variations are properly preserved. 
+ 
+Ultimately, Loghat Kami aims to establish a structured digital collection of verified Kedah 
+Malay dialect information that can be used for learning, linguistic research and future cultural 
+heritage preservation. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 4 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+2 
+1.2 SCOPE  
+Loghat Kami is a web -based platform designed to support the collection, management and 
+preservation of the Kedah Malay dialect. It allows community contributors to register for an 
+account, log in and submit Kedah Malay vocabulary or expressions. Each submission may 
+include its contextual meaning, an example sentence, audio pronunciation recordings and 
+geographical information showing where the word or expression is commonly used. All 
+submitted information will be stored in a structured database for further processing and review. 
+ 
+The platform also includes an AI-assisted screening module to help check the submitted textual 
+information. The AI will identify possible spelling issues, missing information and 
+inconsistencies in language use. It can also suggest improvements to contextual meanings and 
+example sentences for language experts to consider. These suggestions are intended to support 
+the review process while preserving the original Kedah dialect expressions. The AI will not 
+automatically replace dialect words with standard Malay or make final decisions about t heir 
+accuracy. 
+ 
+Another main feature is the language expert verification dashboard. Through this dashboard, 
+language experts can review submitted information, listen to audio recordings, make 
+corrections and approve or reject contributions. Only entries that have been app roved by 
+language experts will be added to the verified Kedah Malay dialect collection. In addition, 
+public users can browse and search the verified entries for learning and reference purposes. 
+ 
+The development of Loghat Kami focuses specifically on the Kedah Malay dialect. The project 
+aims to produce a functional prototype with a selected collection of dialect contributions within 
+the project timeframe. Therefore, it does not cover every word, expression or regional variation 
+of the Kedah Malay dialect. The system also does not include other Malay dialects, the 
+development of a general -purpose Large Language Model (LLM) from scratch or automated 
+pronunciation assessment. AI processing is limited to textual submissions, wh ile the 
+assessment of pronunciation recordings and final verification of dialect information remain the 
+responsibility of language experts. 
+ 
+ 
+
+--- PDF PAGE 5 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+3 
+1.3 DEFINITIONS, ACRONYMS AND ABBREVIATIONS 
+ 
+Term Definition 
+AI Artificial Intelligence; used by Loghat Kami to support preliminary screening of textual dialect submissions. 
+AI screening result The preliminary flags and suggestions generated from the submitted word, contextual meaning and example sentence. 
+Corpus A structured digital collection of expert -approved Kedah Malay dialect entries and their associated information. 
+Community contributor A registered community member who submits Kedah Malay dialect information. 
+Contextual meaning An explanation of a dialect word that reflects the situation or context in which it is used. 
+Dialect area The selected regional grouping for an entry, represented in the current design by Loghat Hulu or Loghat Hilir. 
+District A geographical district linked to a dialect area and associated with a dialect entry. 
+ERD Entity Relationship Diagram; a diagram that describes database entities, attributes, keys and relationships. 
+Expert verification The human review process through which a language expert assesses, corrects, approves or rejects a contribution. 
+FK Foreign Key; a field that references a key in another database table. 
+NLP Natural Language Processing; computational processing of human language. 
+PK Primary Key; a field that uniquely identifies a row in a database table. 
+Verified entry A dialect contribution approved by a language expert and included in the verified corpus. 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 6 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+4 
+2 GENERAL DESCRIPTION 
+ 
+This section provides an overview of Loghat Kami including its main functions and the 
+different types of users who interact with the system. It also describes the responsibilities of 
+each user, the general constraints that may affect system development and the assumptions and 
+dependencies considered during the development of the platform. 
+2.1 SYSTEM FUNCTION 
+The following table summarises the main functions provided by Loghat Kami. 
+ID Function Description 
+SF01 User Access 
+Management 
+Allows community contributors to register and log in, while 
+language experts access their manually assigned accounts through 
+authentication. 
+SF02 Profile Management Allows registered contributors to view and update their profile 
+information. 
+SF03 Multimodal 
+Contribution 
+Allows contributors to submit Kedah Malay dialect words, 
+contextual meanings, example sentences and geographical 
+information, together with pronunciation audio recordings. 
+SF04 Geographical 
+Selection 
+Allows contributors to select a dialect area and choose a district 
+based on the selected area. 
+SF05 Submission 
+Management 
+Validates and stores submitted dialect information and maintains its 
+current submission and verification status. 
+SF06 AI-Assisted Text 
+Screening 
+Checks textual submissions for possible spelling issues, incomplete 
+information and inconsistencies in language use. 
+SF07 AI Suggestions Provides suggestions for improving contextual meanings and 
+example sentences for language experts to consider. 
+SF08 Expert Verification Provides language experts with access to submitted dialect 
+information, audio recordings and AI screening results for review. 
+SF09 Expert Correction 
+and Decision 
+Allows language experts to correct submitted information and 
+approve or reject contributions. 
+SF10 Verified Dialect 
+Corpus 
+Stores and organises approved dialect entries together with their 
+meanings, example sentences, geographical information and 
+associated audio recordings. 
+SF11 Public Access Allows public users to browse and search verified Kedah Malay 
+dialect entries for learning and reference purposes. 
+
+--- PDF PAGE 7 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+5 
+2.2 USER 
+Loghat Kami supports three main types of users: Community Contributors, Language Experts 
+and Public Users. Each user has different responsibilities depending on their interaction with 
+the system. 
+User Role and Responsibilities 
+Community 
+Contributor 
+Registers and logs in to the system, manages their profile, selects a dialect area and 
+district and submits Kedah Malay dialect words, contextual meanings and example 
+sentences. Contributors can also record or upload word and example sentence 
+audio recordings, view AI text screening results and track their submission status. 
+Language 
+Expert 
+Uses a manually assigned expert account to log in and access the expert dashboard. 
+Reviews submitted dialect information, listens to word and example sentence 
+recordings, examines AI screening results and suggestions, corrects linguistic 
+information and approves or rejects contributions. 
+Public User Accesses the public dialect corpus to browse, search and filter verified Kedah 
+Malay dialect entries. Public users can view entry details and listen to associated 
+approved audio recordings. A registered account is not required for public 
+browsing in the current system design. 
+ 
+2.3 GENERAL CONSTRAINTS 
+The development and operation of Loghat Kami are subject to several software and hardware 
+constraints. 
+Software Constraints: 
+• The system requires a compatible web browser to access its features. 
+• An internet connection is required to access the web-based platform. 
+• The AI-assisted screening function is limited to textual dialect submissions and depends 
+on the integration of a suitable pretrained language model. 
+• The system is limited to documenting the Kedah Malay dialect and does not support 
+other Malay dialects. 
+ 
+ 
+
+--- PDF PAGE 8 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+6 
+Hardware Constraints: 
+• Users need a computer, laptop or other compatible device to access the web-based 
+system. 
+• Contributors need a working microphone when recording pronunciation directly through 
+the system. 
+• Speakers or headphones are required to listen to submitted and verified audio 
+recordings. 
+• Device and internet performance may affect access to the system and the uploading or 
+playback of audio recordings. 
+ 
+2.4 ASSUMPTIONS AND DEPENDENCIES 
+Assumptions: 
+• Users have basic knowledge of using a web browser and accessing an online platform. 
+• Community contributors have knowledge of the Kedah Malay dialect and can provide 
+relevant words, meanings and example sentences. 
+• Language experts have sufficient knowledge of the Kedah Malay dialect to review and 
+verify submitted information. 
+• Selected language experts meet the eligibility criteria specified by the supervisor. 
+• Users have access to an internet connection and a suitable device when using the system. 
+ 
+Dependencies: 
+• The system depends on a database to store user accounts, dialect submissions, audio 
+recordings, screening results and verification records. 
+• The AI-assisted screening function depends on the availability and successful integration 
+of a suitable pretrained language model. 
+• Audio recording depends on microphone availability and the necessary browser 
+permissions. 
+
+--- PDF PAGE 9 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+7 
+• Audio uploading and playback depend on compatible audio formats and successful file 
+storage. 
+• The public dialect corpus depends on language experts reviewing and approving 
+contributions before they become publicly available. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 10 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+8 
+3  REQUIREMENT 
+This section presents the functional and non -functional requirements of Loghat  Kami. It also 
+includes the system models, such as the Use Case Model and Class Diagram, to explain the 
+system's functions, user interactions and structure. In addition, an initial interface prototype is 
+provided to show the proposed system design. Each re quirement is assigned a priority to 
+indicate its importance to the system, as follows: 
+• M – Mandatory: A requirement that the system must fulfil. 
+• D – Desirable: A requirement that is preferred but not essential. 
+• O – Optional: A requirement that may be included if needed. 
+ 
+
+--- PDF PAGE 11 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+9 
+3.1 REQUIREMENT GATHERING TECHNIQUES 
+The requirements for Loghat Kami were gathered using several techniques to identify the sys-
+tem's functional and non-functional requirements. These techniques helped determine the main 
+features, user roles and system operations required to develop the proposed platform. The fol-
+lowing techniques were used: 
+1. Document Analysis 
+Document analysis was conducted by reviewing the approved FYP proposal and the research 
+paper, Voices of the North: An AI-Assisted Crowdsourcing Framework for Multimodal Docu-
+mentation of Northern Malay Dialects. These documents provided information about the pro-
+ject objectives, scope, system functions, community contributions, AI -assisted screening and 
+language expert verification. The review also helped identify the project limitations and ensure 
+that the system requirements remained aligned with the approved project scope. 
+2. Comparative Analysis of Existing Platforms 
+Several existing language platforms were reviewed to identify their features, strengths and lim-
+itations. The platforms included Pusat Rujukan Persuratan Melayu (PRPM), Kamus Dewan 
+Perdana, the SEAlang Library, Glosbe and ChatGPT. The comparison focused on features such 
+as linguistic information, vocabulary definitions, example sentences, pronunciation resources, 
+community contributions and AI-assisted language processing. 
+The findings helped identify useful features that could be considered in Loghat Kami, particu-
+larly in organising dialect information, supporting community contributions and providing ac-
+cess to linguistic data. The review also highlighted the need for a dedicated platform that com-
+bines community contributions, AI-assisted preliminary screening of textual submissions and 
+language expert verification to support the documentation and preservation of the Kedah Malay 
+dialect. 
+3. Supervisor Consultation 
+Consultations with the project supervisor were conducted to clarify the system requirements 
+and development scope. The discussions focused on the target user roles, dialect contribution 
+process, language expert responsibilities and AI -assisted preliminary screening. Supervisor 
+
+--- PDF PAGE 12 ---
+[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting Kedah Malay Dialect]  
+Requirements Specification 
+ 
+10 
+guidance also helped clarify that AI screening would focus on textual submissions, while the 
+review of audio recordings and final verification of dialect information would remain the re-
+sponsibility of language experts. This technique helped ensure that the  proposed system fol-
+lowed the supervisor's requirements and project direction. 
+4. Storyboard and Prototype Review 
+The approved system storyboard and initial interface prototype were reviewed to identify the 
+main functions and interactions of Loghat Kami. The review helped determine the requirements 
+for the three main user roles: Community Contributors, Language Experts and Public Users. It 
+also helped identify the expected system processes, including user registration and login, dia-
+lect entry submission, AI text screening, expert verification and public access to verified dialect 
+entries. 
+Based on these techniques, the identified requirements were organised into functional and non-
+functional requirements. The functional requirements describe the services and activities that 
+Loghat Kami must provide, while the non -functional requirements describe the expected sys-
+tem quality and operating conditions. These req uirements were then used as the basis for the 
+system modelling and design activities.  
+
+--- PDF PAGE 13 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+11 
+3.3 FUNCTIONAL REQUIREMENTS 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+1. FR_01 User Account and Profile Management    
+1.1 FR_01_01 
+The system shall allow community contributors to register a 
+new account. 
+M 
+Community 
+Contributor 
+A new contributor account is created and a confirmation is 
+displayed after valid registration details are submitted. 
+1.2 FR_01_02 
+The system shall authenticate registered contributors using 
+their login credentials. 
+M 
+Community 
+Contributor 
+Valid credentials grant access to the contributor features. 
+1.3 FR_01_03 
+The system shall display an error message and deny access 
+when a user enters invalid login credentials. 
+M System 
+An appropriate error message appears and the user is not granted 
+access. 
+1.4 FR_01_04 
+The system shall allow authorised language experts to log in 
+using their manually assigned account credentials. 
+M Language Expert 
+A valid assigned expert account grants access to the expert 
+dashboard; an unrecognised account is denied access. 
+1.5 FR_01_05 
+The system shall allow registered contributors to view and 
+update their profile information. 
+M 
+Community 
+Contributor 
+Updated profile information is saved and displayed when the 
+contributor returns to the profile. 
+2. FR_02 Kedah Malay Dialect Contribution    
+2.1 FR_02_01 
+The system shall display the available dialect area options 
+for contributors to select. 
+M 
+Community 
+Contributor 
+The available dialect area options, including Loghat Hulu and 
+Loghat Hilir, are displayed for selection. 
+2.2 FR_02_02 
+The system shall display the district options associated with 
+the dialect area selected by the contributor. 
+M System 
+After an area is selected, the district list displays only the districts 
+configured for that area. 
+2.3 FR_02_03 
+The system shall allow contributors to enter a Kedah Malay 
+dialect word or expression and its contextual meaning. 
+M 
+Community 
+Contributor 
+The submitted entry retains the dialect word or expression and its 
+contextual meaning. 
+
+--- PDF PAGE 14 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+12 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+2.4 FR_02_04 
+The system shall allow contributors to provide an example 
+sentence showing how the dialect word or expression is 
+used. 
+M 
+Community 
+Contributor 
+The example sentence is saved and associated with the submitted 
+dialect entry. 
+2.5 FR_02_05 
+The system shall allow contributors to record or upload an 
+audio recording of the dialect word. 
+M 
+Community 
+Contributor 
+A word audio recording can be recorded or uploaded and is 
+associated with the correct dialect entry. 
+2.6 FR_02_06 
+The system shall allow contributors to record or upload an 
+audio recording of the example sentence. 
+M 
+Community 
+Contributor 
+An example-sentence audio recording can be recorded or uploaded 
+and is associated with the correct dialect entry. 
+2.7 FR_02_07 
+The system shall validate the required submission fields 
+before accepting a dialect entry. 
+M System 
+The system identifies missing required information and prevents 
+an incomplete form from being submitted. 
+2.8 FR_02_08 
+The system shall allow contributors to submit completed 
+dialect entries for preliminary screening. 
+M 
+Community 
+Contributor 
+A completed entry is submitted and receives a submission record 
+or status. 
+3. FR_03 AI-Assisted Text Screening    
+3.1 FR_03_01 
+The system shall process the textual fields of a submitted 
+dialect entry for preliminary screening. 
+M System 
+The screening process uses the submitted text fields and does not 
+perform automated pronunciation assessment on audio. 
+3.2 FR_03_02 
+The system shall identify possible spelling issues in the 
+submitted textual information. 
+M System 
+Potential spelling issues are highlighted in the screening result for 
+review. 
+3.3 FR_03_03 
+The system shall identify incomplete information and 
+possible inconsistencies in language use within a textual 
+submission. 
+M System 
+The screening result identifies the fields or text that may require 
+further review. 
+
+--- PDF PAGE 15 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+13 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+3.4 FR_03_04 
+The system shall provide suggestions for improving 
+contextual meanings and example sentences for expert 
+consideration. 
+M System 
+Suggested improvements are displayed separately from the 
+contributor's original text. 
+3.5 FR_03_05 
+The system shall preserve the original Kedah dialect 
+expressions and shall not automatically replace them with 
+standard Malay forms during screening. 
+M System 
+The original submitted dialect word or expression remains 
+available for contributor and expert review. 
+3.6 FR_03_06 
+The system shall display the preliminary AI screening 
+results to the contributor. 
+M 
+Community 
+Contributor 
+The contributor can view the screening result and any identified 
+issues or suggestions for their submission. 
+4. FR_04 Submission Status Tracking    
+4.1 FR_04_01 
+The system shall allow contributors to view the current 
+status of their own submitted dialect entries. 
+M 
+Community 
+Contributor 
+The contributor can view the current status associated with each of 
+their submissions. 
+5. FR_05 Language Expert Verification    
+5.1 FR_05_01 
+The system shall provide an expert dashboard for authorised 
+language experts. 
+M Language Expert 
+An authorised language expert can access the dashboard after 
+successful login. 
+5.2 FR_05_02 
+The system shall display a submission queue containing 
+dialect entries awaiting expert review. 
+M Language Expert The expert dashboard displays entries that require review. 
+5.3 FR_05_03 
+The system shall display the submitted text, geographical 
+information, associated audio recordings and AI screening 
+information for expert review. 
+M System 
+The expert can access the submitted information and the available 
+screening results for a selected entry. 
+
+--- PDF PAGE 16 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+14 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+5.4 FR_05_04 
+The system shall allow language experts to listen to the 
+word audio recording. 
+M Language Expert 
+The selected word recording can be played from the expert review 
+interface. 
+5.5 FR_05_05 
+The system shall allow language experts to listen to the 
+example-sentence audio recording. 
+M Language Expert 
+The selected example-sentence recording can be played from the 
+expert review interface. 
+5.6 FR_05_06 
+The system shall display AI screening suggestions to 
+language experts for consideration during verification. 
+M Language Expert 
+The expert can view the AI suggestions alongside the original 
+submitted information. 
+5.7 FR_05_07 
+The system shall allow language experts to approve a dialect 
+entry after review. 
+M Language Expert 
+An approved entry receives an approved status and becomes 
+eligible for inclusion in the verified corpus. 
+5.7 FR_05_08 
+The system shall allow language experts to reject a dialect 
+entry after review. 
+M Language Expert 
+A rejected entry receives a rejected status and is not added to the 
+verified corpus. 
+5.9 FR_05_9 
+The system shall record the expert's verification decision 
+and update the submission status. 
+M System 
+The expert decision is stored and the entry displays the 
+corresponding current verification status. 
+6. FR_06 Verified Dialect Corpus and Public Access    
+6.1 FR_06_01 
+The system shall add only language-expert-approved entries 
+to the verified Kedah Malay dialect corpus. 
+M System 
+Only entries with an approved verification status appear in the 
+public corpus. 
+6.2 FR_06_02 
+The system shall allow public users to browse verified 
+Kedah Malay dialect entries without registering an account. 
+M Public User 
+A visitor can open and browse the public corpus without logging 
+in. 
+6.3 FR_06_03 
+The system shall allow public users to search for dialect 
+word in the verified corpus. 
+M Public User 
+A search query returns matching verified entries when matches are 
+available. 
+
+--- PDF PAGE 17 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+15 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+6.4 FR_06_04 
+The system shall allow public users to filter the available 
+search results using the provided criteria. 
+M Public User 
+Selecting a filter updates the displayed results according to the 
+selected criterion. 
+6.5 FR_06_05 
+The system shall display the details of a selected verified 
+dialect entry. 
+M Public User 
+The selected entry displays its available word, meaning, example 
+sentence and geographical information. 
+6.6 FR_06_06 
+The system shall allow public users to listen to audio 
+recordings associated with verified dialect entries. 
+M Public User 
+The approved audio recording can be played from the verified 
+entry details. 
+ 
+3.4 NON-FUNCTIONAL REQUIREMENTS 
+This section lists the non-functional requirements of Loghat Kami. These requirements describe the expected quality and operating conditions of 
+the system, including security, usability, compatibility, performance, data integrity and audio file handling. 
+ 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+1. NFR_01 Security and Access Control    
+1.1 NFR_01_01 The system shall protect registered user accounts and 
+restrict access to the expert dashboard to authorised 
+Language Experts. 
+M System / 
+Language Expert 
+Only authorised Language Experts can open the expert dashboard 
+and use expert functions. 
+1.2 NFR_01_02 
+The system shall restrict the expert dashboard and 
+verification functions to authenticated accounts assigned the 
+Language Expert role. 
+M Language Expert 
+A contributor or public visitor cannot open expert-only pages or 
+perform verification actions. 
+
+--- PDF PAGE 18 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+16 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+1.3 NFR_01_03 
+The system shall prevent public users and unauthenticated 
+visitors from viewing private contributor information, 
+pending submissions and non-public AI screening results. 
+M 
+Public User / 
+System 
+Attempts to access private records without the required account 
+and role are denied. 
+2. NFR_02 Usability    
+2.1 NFR_02_01 
+The system shall provide consistent navigation, labels and 
+interface controls across the contributor, language expert 
+and public user pages. 
+M All User Roles 
+The main navigation and common controls are presented 
+consistently across the relevant pages. 
+2.2 NFR_02_02 
+The system shall display clear validation, success and error 
+messages when users complete forms or perform system 
+actions. 
+M All User Roles 
+A user receives a clear message when required information is 
+missing, an action succeeds or an operation fails. 
+2.3 NFR_02_03 
+The system shall display AI screening flags and suggestions 
+separately from the contributor's original submitted text. 
+M 
+Language Expert / 
+Community 
+Contributor 
+The original text and AI suggestions can be distinguished on the 
+screening or review interface. 
+2.4 NFR_02_04 
+The system shall provide clear and usable audio playback 
+controls for word and example-sentence recordings. 
+M 
+Contributor / 
+Language Expert / 
+Public User 
+Users can identify and operate the audio controls to play, pause 
+and replay an available recording. 
+3. NFR_03 Browser and Device Compatibility    
+3.1 NFR_03_01 
+The system shall support the audio formats specified by the 
+contribution interface: MP3, WAV, OGG and M4A. 
+D 
+Community 
+Contributor 
+A supported audio file can be selected and uploaded through the 
+contribution form. 
+4. NFR_04 Performance    
+
+--- PDF PAGE 19 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+17 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+4.1 NFR_04_01 
+The system shall display the main pages and return public 
+corpus search results within 3 seconds under normal 
+prototype testing conditions. 
+D 
+Public User / 
+System 
+Repeated tests using the project test dataset complete within the 
+proposed 3-second target under the agreed test conditions. 
+4.2 NFR_04_02 
+The system shall return the AI-assisted text screening result 
+within 30 seconds under normal prototype testing 
+conditions. 
+D System 
+A valid text submission receives a screening result within the 
+proposed 30-second target during testing. 
+4.3 NFR_04_03 
+The system shall display a progress or processing indication 
+while an audio file is uploading or AI text screening is 
+running. 
+D 
+Community 
+Contributor / 
+System 
+A visible status indication is shown while the upload or screening 
+operation is in progress. 
+5. NFR_05 Data Integrity and Consistency    
+5.1 NFR_05_01 
+The system shall preserve the original spelling and wording 
+of submitted Kedah dialect expressions during storage and 
+retrieval unless a language expert explicitly saves a 
+correction. 
+M 
+Community 
+Contributor / 
+Language Expert 
+Keep the contributor's original dialect word and information. Only 
+a Language Expert can save corrections. 
+5.2 NFR_05_02 
+The system shall maintain the correct association between 
+each dialect entry, its geographical information and its 
+related word and example-sentence audio recordings. 
+M System 
+Keep each dialect entry connected to its correct district and audio 
+recordings. 
+5.3 NFR_05_03 
+The system shall retain the current submission and 
+verification status of each dialect entry when the entry is 
+updated or reviewed. 
+M 
+System / Language 
+Expert 
+The saved status remains correct when the entry is reopened after 
+screening or expert review. 
+
+--- PDF PAGE 20 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+18 
+No. Requirement ID Requirement Description Priority Source Acceptance Criteria 
+5.4 NFR_05_04 
+The system shall keep AI-generated suggestions separate 
+from the original submission and shall not overwrite the 
+original text automatically. 
+M 
+System / Language 
+Expert 
+The original submitted text remains unchanged after screening 
+unless a language expert explicitly saves a correction. 
+6. NFR_06 Audio Upload and Operation    
+6.1 NFR_06_01 
+The system shall reject audio files that use unsupported 
+formats or exceed the permitted file size and shall display a 
+clear explanation. 
+M 
+Community 
+Contributor / 
+System 
+Unsupported or oversized files are rejected and an explanatory 
+error message is displayed. 
+6.2 NFR_06_02 
+The system shall display a success message only after an 
+audio upload has completed successfully. 
+M 
+Community 
+Contributor / 
+System 
+A success message appears after a successful upload; a failed 
+upload displays an error instead. 
+
+--- PDF PAGE 21 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+  
+19 
+3.5 USE CASE MODEL 
+The Use Case Model illustrates the interactions between Loghat  Kami and its users by 
+presenting the main functions provided by the system. It identifies three types of users: 
+Community Contributor, Public User and Language Expert, each with different responsibilities 
+and access to the system's features. Community Contributors can register, log in, submit Kedah 
+Malay dialect information and track their submission progress.  
+ 
+Public Users can browse and search verified dialect entries and listen to their associated audio 
+recordings without registering an account. Meanwhile, Language Experts are responsible for 
+reviewing submitted dialect information, examining audio recordings,  considering AI 
+screening suggestions and making the final approval or rejection decisions. The use case model 
+provides an overview of how these users interact with the system to support the collection, 
+verification and preservation of Kedah Malay dialect information.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 22 ---
+Loghat Kami System
+Register
+Login
+Manage Profile
+Submit Dialect Entry
+View AI Text
+Screening Result
+Track Submission Status
+Select Loghat Area
+and District
+Enter Word and Meaning
+Add Example Sentence
+Record / Upload Word Audio
+Record / Upload
+Sentence Audio
+View Expert Dashboard
+View Submission Queue
+Review Submission
+Approve Submission
+Reject Submission
+Listen to Sentence Audio
+Listen to Word Audio
+View AI Screening
+Suggestions
+Browse Verified Corpus
+Search Dialect Words Filter Search Result
+View Verified Entry
+Details
+Listen to Verified Audio
+Community
+Contributor
+Public User
+Language Expert
+«include»«include»
+«include»«include»
+«include»«include»
+«include»«include»
+«include»«include»
+«include»«include»
+«include»«include»
+«include»«include»
+«exclude»«exclude»
+
+--- PDF PAGE 23 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+21 
+ 
+Use Case Requirement Processing Output 
+UC-01  
+Register Account 
+The system shall allow a new Community 
+Contributor to register an account by providing the 
+required account details. 
+The system checks that the required fields are completed, validates 
+the submitted details and creates the contributor account when the 
+information is valid. 
+A contributor account is created and a 
+confirmation message is displayed. If 
+the information is incomplete or 
+invalid, the system displays an 
+appropriate validation message. 
+UC-02  
+Login 
+The system shall allow registered Community 
+Contributors and manually assigned Language 
+Experts to access the system using their account 
+credentials. 
+The system verifies the submitted email and password, identifies the 
+account role and checks that the account is authorised to access the 
+requested area. Public Users do not need to log in to browse the 
+verified corpus. 
+The authenticated account is directed to 
+the appropriate contributor or expert 
+interface. An error message is 
+displayed when the credentials are 
+invalid or access is not authorised. 
+UC-03 
+ Manage Profile 
+The system shall allow an authenticated Community 
+Contributor to view and update permitted personal 
+profile information. 
+The system retrieves the contributor’s existing profile, accepts the 
+permitted changes, validates the updated information and saves the 
+changes. 
+The updated profile information is 
+saved and a confirmation message is 
+displayed. 
+UC-04 
+ Submit Dialect Entry 
+The system shall allow registered Community 
+Contributors to submit a Kedah Malay dialect entry 
+containing its word, contextual meaning, example 
+sentence and selected geographical information, 
+together with available audio recordings. 
+The system checks the required text and geographical information, 
+associates any supplied audio recordings with the entry, saves the 
+submission and assigns its initial submission status. The textual 
+information is sent for preliminary AI screening. 
+The dialect entry is saved and receives 
+a submission confirmation. The entry 
+becomes available for preliminary text 
+screening and subsequent expert 
+review. 
+
+--- PDF PAGE 24 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+22 
+Use Case Requirement Processing Output 
+UC-05 
+ Select Loghat Area and 
+District 
+The system shall allow a Community Contributor to 
+select a Loghat area and a district associated with that 
+area. 
+The system displays the available Loghat area options. After an area 
+is selected, the system displays only the districts associated with that 
+selected area. If the area changes, the previous district selection is 
+cleared. 
+The selected Loghat area and 
+corresponding district are associated 
+with the dialect entry. 
+UC-06 
+ Enter Word and 
+Meaning 
+The system shall allow a Community Contributor to 
+enter a Kedah Malay dialect word or expression and 
+its contextual meaning. 
+The system accepts the dialect word and contextual meaning and 
+checks that the required text fields are completed before the entry is 
+submitted. 
+The dialect word and contextual 
+meaning are stored as part of the dialect 
+entry. 
+UC-07 
+ Add Example Sentence 
+The system shall allow a Community Contributor to 
+provide an example sentence showing how the dialect 
+word or expression is used. 
+The system accepts the example sentence and checks that the 
+required field is completed as part of the entry submission. 
+The example sentence is stored with the 
+corresponding dialect entry. 
+UC-08 
+ Record / Upload Word 
+Audio 
+The system shall allow a Community Contributor to 
+record or upload an audio recording of the dialect 
+word. 
+The system receives the word recording, checks that the file can be 
+accepted and associates the audio file and its type with the 
+corresponding dialect entry. 
+The word audio recording is attached to 
+the dialect entry when a valid recording 
+is provided. An appropriate message is 
+displayed if the recording cannot be 
+accepted. 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 25 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+23 
+Use Case Requirement Processing Output 
+UC-09 
+ Record / Upload 
+Sentence Audio 
+The system shall allow a Community Contributor to 
+record or upload an audio recording of the example 
+sentence. 
+The system receives the example -sentence recording, checks that 
+the file can be accepted and associates the audio file and its type 
+with the corresponding dialect entry. 
+The example-sentence audio recording 
+is attached to the dialect entry when a 
+valid recording is provided. An 
+appropriate message is displayed if the 
+recording cannot be accepted. 
+UC-10 
+ View AI Text 
+Screening Result 
+The system shall allow a Community Contributor to 
+view the preliminary AI text-screening result for their 
+own submitted dialect entry. 
+The system retrieves the screening result associated with the 
+selected entry and displays the preliminary findings. The screening 
+concerns textual information only and does not assess audio 
+pronunciation. 
+The contributor can view the available 
+spelling, completeness and language -
+use flags, together with suggestions for 
+the contextual meaning and example 
+sentence. 
+UC-11  
+Track Submission 
+Status 
+The system shall allow a Community Contributor to 
+view the current status of their own submitted dialect 
+entries. 
+The system retrieves the status associated with the contributor’s 
+selected entry and checks that the contributor is authorised to view 
+that submission. 
+The current status of the selected entry 
+is displayed without exposing other 
+contributors’ private submissions. 
+UC-12  
+View Expert Dashboard 
+The system shall allow an authenticated Language 
+Expert to access the expert verification dashboard. 
+The system checks that the account has the Language Expert role 
+and retrieves the information needed to display the expert 
+dashboard. 
+The Language Expert dashboard is 
+displayed. 
+UC-13  
+View Submission Queue 
+The system shall allow an authenticated Language 
+Expert to view dialect entries awaiting expert review. 
+The system retrieves the submissions that require expert attention 
+and organises them for the Language Expert to select. 
+A list of submissions awaiting review is 
+displayed. 
+
+--- PDF PAGE 26 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+24 
+Use Case Requirement Processing Output 
+UC-14 
+ Review Submission 
+The system shall allow a Language Expert to review 
+a submitted dialect entry, including its text, available 
+audio recordings and preliminary AI screening 
+information. 
+The system retrieves the selected submission and its related 
+information. The Language Expert examines the dialect word, 
+contextual meaning and example sentence, listens to the available 
+recordings and considers the AI screening suggestions. The expert 
+may manually correct the linguistic information during this review. 
+AI suggestions do not make the final verification decision. 
+The submission is reviewed and is 
+ready for the Language Expert to 
+approve or reject. Any corrections 
+made by the expert are saved with the 
+entry. 
+UC-15 
+ Listen to Word Audio 
+The system shall allow a Language Expert to play the 
+word audio recording associated with a selected 
+submission. 
+The system retrieves the word audio recording associated with the 
+selected dialect entry and provides the playback control. 
+The word recording is played when an 
+audio file is available. 
+UC-16 
+ Listen to Sentence 
+Audio 
+The system shall allow a Language Expert to play the 
+example-sentence audio recording associated with a 
+selected submission. 
+The system retrieves the example -sentence audio recording 
+associated with the selected dialect entry and provides the playback 
+control. 
+The example -sentence recording is 
+played when an audio file is available. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 27 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+25 
+Use Case Requirement Processing Output 
+UC-17 
+ View AI Screening 
+Suggestions 
+The system shall allow a Language Expert to view 
+AI-generated flags and suggestions associated with a 
+submitted dialect entry. 
+The system retrieves and displays the preliminary text -screening 
+findings separately from the contributor’s original text. The 
+suggestions are provided for expert consideration only. 
+The Language Expert can view the 
+identified spelling, completeness and 
+language-use issues, together with 
+suggested improvements to the 
+contextual meaning and example 
+sentence. 
+UC-18 
+ Approve Submission 
+The system shall allow a Language Expert to approve 
+a dialect entry after completing the review. 
+The system records the approval decision and updates the entry 
+status to Approved. The approved entry is made eligible for 
+inclusion in the verified dialect corpus. 
+The entry is marked as Approved and 
+becomes available in the verified 
+corpus. 
+UC-19 
+ Reject Submission 
+The system shall allow a Language Expert to reject a 
+dialect entry that is not accepted during verification. 
+The system records the rejection decision and updates the entry 
+status to Rejected. The rejected entry is excluded from the verified 
+dialect corpus. 
+The entry is marked as Rejected and is 
+not displayed as a verified public entry. 
+UC-20 
+ Browse Verified 
+Corpus 
+The system shall allow Public Users to browse Kedah 
+Malay dialect entries that have been approved by a 
+Language Expert without registering an account. 
+The system retrieves and displays only approved entries from the 
+verified dialect corpus. 
+A list of verified Kedah Malay dialect 
+entries is displayed to the Public User. 
+UC-21 
+ Search Dialect Words 
+The system shall allow Public Users to search for 
+Kedah Malay dialect words in the verified corpus 
+without registering an account. 
+The system uses the search keyword to find matching entries within 
+the verified corpus. 
+The search results display matching 
+verified dialect entries. A message is 
+displayed when no matching entries are 
+found. 
+UC-22 
+ Filter Search Result 
+The system shall allow Public Users to refine 
+displayed search results using the available filtering 
+options. 
+The system applies the selected filter criteria to the current search 
+results and updates the displayed list. Filtering is optional and is 
+performed after a search. 
+A refined list of verified dialect entries 
+is displayed. 
+
+--- PDF PAGE 28 ---
+[ Voices of the North : An AI-[Voices of the North : An AI-Assisted Crowdsourcing System For Documenting Kedah Malay Dialect] Requirements Specification 
+ 
+26 
+Use Case Requirement Processing Output 
+UC-23 
+ View Verified Entry 
+Details 
+The system shall allow Public Users to view the 
+details of a selected verified Kedah Malay dialect 
+entry without registering an account. 
+The system retrieves the selected approved entry and displays its 
+available linguistic and geographical information, together with 
+references to associated audio recordings. 
+The verified dialect word, contextual 
+meaning, example sentence, 
+geographical information and available 
+audio details are displayed. 
+UC-24 
+ Listen to Verified 
+Audio 
+The system shall allow Public Users to play audio 
+recordings associated with a verified dialect entry 
+without registering an account. 
+The system retrieves the available audio recording associated with 
+the selected verified entry and provides playback controls. 
+The selected verified audio recording is 
+played when an audio file is available. 
+
+--- PDF PAGE 29 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+27 
+3.5.1 USE CASE SPECIFICATION 
+UC_01 – Register 
+Component Specification 
+Use Case Name & ID UC_01 – Register 
+Brief Description Allows a new Community Contributor to create an account so that they can submit 
+Kedah Malay dialect information. 
+Actors Primary actor: Community Contributor (visitor who does not yet have an account). 
+Preconditions The visitor can access the Loghat Kami website and does not already have a 
+registered account. 
+Postconditions A new Community Contributor account is created and can be used to log in. If 
+registration is unsuccessful, no account is created. 
+Basic Flow (Main Flow) 1. The visitor selects the Register option. 
+2. The system displays the registration form. 
+3. The visitor enters the required name, email address and password, then submits 
+the form. 
+4. The system checks that the required fields are complete and that the email address 
+is not already registered. 
+5. The system creates the Community Contributor account and displays a 
+confirmation message. 
+Alternative And 
+Exception Flows 
+1. If required information is missing or invalid, the system displays a message asking 
+the visitor to correct it. 
+2. If the email address is already registered, the system informs the visitor and does 
+not create a duplicate account. 
+ 
+ 
+UC_02 – Login 
+ 
+Component Specification 
+Use Case Name & ID UC_02 – Login 
+Brief Description Allows registered Community Contributors and manually assigned Language 
+Experts to access the functions permitted for their account. 
+Actors Primary actors: Community Contributor and Language Expert. 
+Preconditions The Community Contributor has registered an account, or the Language Expert has 
+received an account assigned manually by the project owner. 
+Postconditions The user is authenticated and is directed to the relevant contributor functions or 
+expert dashboard. 
+
+--- PDF PAGE 30 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+28 
+Component Specification 
+Basic Flow (Main Flow) 1. The user selects Login. 
+2. The system displays the login form. 
+3. The user enters the registered email address and password, then submits the form. 
+4. The system verifies the credentials and identifies the account role. 
+5. The system directs a Community Contributor to the contributor interface or an 
+authorised Language Expert to the expert dashboard. 
+Alternative  And 
+Exception Flows 
+1. If the email address or password is incorrect, the system displays an error message 
+and denies access. 
+2. A person who has not been assigned a Language Expert account cannot register 
+as an expert through the public registration function. 
+ 
+ 
+UC_03 – Manage Profile 
+ 
+Component Specification 
+Use Case Name & ID UC_03 – Manage Profile 
+Brief Description Allows a logged -in Community Contributor to view and update their own profile 
+information. 
+Actors Primary actor: Community Contributor. 
+Preconditions The Community Contributor has successfully logged in. 
+Postconditions The permitted profile changes are saved and displayed. If the update is cancelled or 
+invalid, the previous profile information remains unchanged. 
+Basic Flow (Main Flow) 1. The contributor selects Manage Profile. 
+2. The system retrieves and displays the contributor’s current profile information. 
+3. The contributor edits the permitted profile fields. 
+4. The contributor selects Save. 
+5. The system validates the updated information and saves the changes. 
+6. The system displays the updated profile information and a confirmation message. 
+Alternative And  
+Exception Flows 
+1. If required profile information is missing or invalid, the system displays a message 
+asking the contributor to correct it. 
+2. If the contributor cancels the update, the system keeps the previously saved profile 
+information. 
+ 
+ 
+
+--- PDF PAGE 31 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+29 
+UC_04 – Submit Dialect Entry 
+Component Specification 
+Use Case Name & ID UC_04 – Submit Dialect Entry 
+Brief Description Allows a registered Community Contributor to submit a Kedah Malay dialect word 
+or expression together with its meaning, example sentence, geographical selection 
+and available pronunciation recordings. 
+Actors Primary actor: Community Contributor. 
+Preconditions The Community Contributor has successfully logged in and opened the dialect 
+contribution form. 
+Postconditions The dialect entry is saved with its submission status. Any supplied audio recordings 
+are associated with the entry and the submitted textual information is sent for 
+preliminary AI screening. 
+Basic Flow (Main Flow) 1. The contributor selects Submit Dialect Entry. 
+2. The system displays the available Loghat area options: Loghat Hulu and Loghat 
+Hilir. 
+3. The contributor selects a Loghat area and the system displays the district options 
+associated with that area. 
+4. The contributor selects a district and enters the dialect word or expression, its 
+contextual meaning and an example sentence. 
+5. The system provides controls for the contributor to record or upload word audio 
+and example-sentence audio, when available. 
+6. The contributor submits the entry. 
+7. The system checks the required text and geographical information, saves the entry 
+and associates any supplied recordings with it. 
+8. The system sends the textual information only for preliminary AI screening and 
+makes the entry available for expert review. 
+9. The system displays a submission confirmation and the current submission status. 
+Alternative And 
+Exception Flows 
+1. If required text or geographical information is missing, the system identifies the 
+missing fields and asks the contributor to complete them before submission. 
+2. Audio recordings are optional. If the contributor does not provide a recording, the 
+system can still accept the entry when the required fields are complete. 
+3. If an uploaded recording has an unsupported format or exceeds the permitted 
+upload limit, the system displays an explanatory message and asks the contributor 
+to replace or remove that file. 
+4. The system does not automatically replace or standardise the original Kedah 
+dialect wording during submission or AI screening. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 32 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+30 
+UC_05 – View AI Text Screening Result 
+ 
+Component Specification 
+Use Case Name & ID UC_05 – View AI Text Screening Result 
+Brief Description Allows a Community Contributor to view the preliminary AI screening result for 
+their own submitted dialect entry. 
+Actors Primary actor: Community Contributor. 
+Preconditions The Community Contributor is logged in, has submitted a dialect entry and the 
+system has produced or is processing its text screening result. 
+Postconditions The contributor can view the available screening findings and suggestions. The 
+original submitted text remains unchanged by the AI screening process. 
+Basic Flow (Main Flow) 1. The contributor opens their submitted dialect entry and selects View AI Text 
+Screening Result. 
+2. The system retrieves the screening result associated with that entry. 
+3. The system displays any possible spelling issues, missing information or 
+inconsistencies in language use. 
+4. The system displays suggested improvements to the contextual meaning or 
+example sentence, when available. 
+5. The system presents the AI suggestions separately from the contributor’s original 
+text. 
+Alternative And 
+Exception Flows 
+1. If screening is still in progress, the system informs the contributor that the result 
+is not yet available. 
+2. If no screening result is available, the system displays an appropriate message. 
+3. AI suggestions do not automatically modify the contributor’s original submission. 
+ 
+UC_06 – Track Submission Status 
+ 
+Component Specification 
+Use Case Name & ID UC_06 – Track Submission Status 
+Brief Description Allows a Community Contributor to check the current status of their own submitted 
+dialect entries. 
+Actors Primary actor: Community Contributor. 
+Preconditions The Community Contributor is logged in. 
+Postconditions The current status of the contributor’s own submissions is displayed. No other 
+contributor’s private submissions are disclosed. 
+Basic Flow (Main Flow) 1. The contributor selects Track Submission Status. 
+2. The system retrieves the dialect entries submitted by the logged-in contributor. 
+3. The system obtains the current status of each entry. 
+4. The system displays the contributor’s entries and their corresponding statuses. 
+Alternative And 
+Exception Flows 
+1. If the contributor has not submitted any entries, the system displays a message 
+indicating that no submissions are available. 
+ 
+
+--- PDF PAGE 33 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+31 
+UC_07 – Browse Verified Corpus 
+ 
+Component Specification 
+Use Case Name & ID UC_07 – Browse Verified Corpus 
+Brief Description Allows a Public User to browse Kedah Malay dialect entries that have been approved 
+by a Language Expert, without registering or logging in. 
+Actors Primary actor: Public User (visitor without a registered account). 
+Preconditions The public Loghat Kami website is accessible. No account or login is required. 
+Postconditions A list of approved Kedah Malay dialect entries is displayed for public browsing. 
+Basic Flow (Main Flow) 1. The Public User opens the verified corpus page. 
+2. The system retrieves entries with an Approved verification status. 
+3. The system excludes entries that are pending, under review or rejected. 
+4. The system displays the available verified dialect entries. 
+Alternative And 
+Exception Flows 
+1. If no approved entries are available, the system displays a message indicating that 
+the verified corpus is currently empty. 
+ 
+UC_08 – Search Dialect Words 
+ 
+Component Specification 
+Use Case Name & ID UC_08 – Search Dialect Words 
+Brief Description Allows a Public User to search the verified corpus for a Kedah Malay dialect word 
+or expression and optionally narrow the results using available filters. 
+Actors Primary actor: Public User. 
+Preconditions The Public User has opened the public corpus or search page. No account or login 
+is required. 
+Postconditions Matching approved dialect entries are displayed, optionally narrowed by the selected 
+filter. 
+Basic Flow (Main Flow) 1. The Public User enters a dialect word, expression or search term. 
+2. The system searches the verified corpus for matching approved entries. 
+3. The system displays the matching entries. 
+4. If the Public User chooses to apply an available filter, the system updates the 
+results according to the selected criterion. 
+Alternative And 
+Exception Flows 
+1. If the search field is empty, the system asks the Public User to enter a search term. 
+2. If no matching entry is found, the system displays a no-results message. 
+3. If the Public User does not select a filter, the system displays the search results 
+without additional filtering. 
+ 
+ 
+
+--- PDF PAGE 34 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+32 
+UC_09 – View Verified Entry Details 
+Component Specification 
+Use Case Name & ID UC_09 – View Verified Entry Details 
+Brief Description Allows a Public User to view the details of a selected, approved Kedah Malay dialect 
+entry. 
+Actors Primary actor: Public User. 
+Preconditions The Public User is browsing the verified corpus or search results and selects an 
+approved entry. No account or login is required. 
+Postconditions The details of the selected verified entry are displayed for public reference. 
+Basic Flow (Main Flow) 1. The Public User selects a dialect entry from the corpus or search results. 
+2. The system retrieves the selected approved entry. 
+3. The system displays the dialect word or expression, contextual meaning, example 
+sentence and associated Loghat area and district information. 
+4. The system provides playback controls for the audio recordings associated with 
+the entry, when available. 
+Alternative And 
+Exception Flows 
+1. If the selected entry is unavailable or is no longer approved, the system does not 
+display it as a verified public entry and returns the Public User to the corpus or search 
+results. 
+ 
+UC_10 – Listen to Verified Audio 
+ 
+Component Specification 
+Use Case Name & ID UC_10 – Listen to Verified Audio 
+Brief Description Allows a Public User to listen to the word or example -sentence audio recording 
+associated with a verified Kedah Malay dialect entry. 
+Actors Primary actor: Public User. 
+Preconditions The Public User has opened the details of a verified entry that has an available audio 
+recording. No account or login is required. 
+Postconditions The selected audio recording is played, or the Public User is informed that the 
+recording cannot be played. 
+Basic Flow (Main Flow) 1. The Public User selects the word audio or example -sentence audio control on a 
+verified entry. 
+2. The system identifies the selected audio type and retrieves the recording 
+associated with that entry. 
+3. The system plays the selected recording. 
+Alternative And 
+Exception Flows 
+1. If the selected recording is not available, the system informs the Public User. 
+2. If audio playback fails, the system displays an appropriate message. 
+ 
+ 
+
+--- PDF PAGE 35 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+33 
+UC_11 – View Expert Dashboard 
+Component Specification 
+Use Case Name & ID UC_11 – View Expert Dashboard 
+Brief Description Allows an authorised Language Expert to access the expert dashboard and its 
+verification functions. 
+Actors Primary actor: Language Expert. 
+Preconditions The Language Expert has been assigned an account manually and has successfully 
+logged in. 
+Postconditions The expert dashboard is displayed with access to the submission queue and review 
+functions. 
+Basic Flow (Main Flow) 1. The Language Expert opens the expert dashboard after logging in. 
+2. The system checks that the authenticated account has the Language Expert role. 
+3. The system displays the expert dashboard and its available verification functions. 
+Alternative And 
+Exception Flows 
+1. If the authenticated account is not assigned the Language Expert role, the system 
+denies access to the expert dashboard. 
+ 
+UC_12 – View Submission Queue 
+ 
+Component Specification 
+Use Case Name & ID UC_12 – View Submission Queue 
+Brief Description Allows a Language Expert to view the submitted dialect entries that are waiting for 
+expert review. 
+Actors Primary actor: Language Expert. 
+Preconditions The Language Expert is logged in and has access to the expert dashboard. 
+Postconditions The list of submissions awaiting review is displayed and an entry can be selected for 
+review. 
+Basic Flow (Main Flow) 1. The Language Expert selects View Submission Queue from the dashboard. 
+2. The system retrieves the submitted dialect entries that require expert review. 
+3. The system displays the available entries and their current submission statuses. 
+4. The Language Expert selects an entry to open it for review. 
+Alternative And 
+Exception Flows 
+1. If no entries are awaiting review, the system displays a message indicating that 
+the submission queue is empty. 
+ 
+ 
+
+--- PDF PAGE 36 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+34 
+UC_13 – Review Submission 
+Component Specification 
+Use Case Name & ID UC_13 – Review Submission 
+Brief Description Allows a Language Expert to examine a submitted dialect entry, listen to its available 
+recordings, consider AI screening suggestions and correct linguistic information 
+when necessary. 
+Actors Primary actor: Language Expert. 
+Preconditions The Language Expert is logged in and has selected a submitted entry from the 
+submission queue. 
+Postconditions The entry has been reviewed. Any corrections made by the Language Expert are 
+saved and the entry is ready for an approval or rejection decision. 
+Basic Flow (Main Flow) 1. The Language Expert opens the selected submission. 
+2. The system displays the dialect word, contextual meaning, example sentence and 
+selected Loghat area and district. 
+3. The system provides playback controls for the word and example -sentence 
+recordings, when available. 
+4. The system displays the AI text screening flags and suggestions separately from 
+the contributor’s original text, when available. 
+5. The Language Expert examines the submitted information and listens to the 
+available recordings. 
+6. If necessary, the Language Expert manually corrects the dialect word, contextual 
+meaning or example sentence and saves the changes. 
+7. The Language Expert completes the review and proceeds to an approval or 
+rejection decision. 
+Alternative And 
+Exception Flows 
+1. If an audio recording is unavailable, the system indicates that it is unavailable and 
+the expert may continue reviewing the other information. 
+2. If AI screening information is not available, the expert may continue the review 
+without it. 
+3. If no correction is necessary, the expert leaves the submitted linguistic information 
+unchanged. 
+4. The expert preserves genuine Kedah dialect expressions and regional variations 
+rather than automatically changing them into standard Malay. 
+ 
+ 
+
+--- PDF PAGE 37 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+35 
+UC_14 – Approve Submission 
+ 
+Component Specification 
+Use Case Name & ID UC_14 – Approve Submission 
+Brief Description Allows a Language Expert to approve a reviewed dialect entry for inclusion in the 
+verified Kedah Malay dialect corpus. 
+Actors Primary actor: Language Expert. 
+Preconditions The Language Expert is logged in and has completed the review of the selected 
+submission. 
+Postconditions The entry is marked as Approved and becomes available in the verified corpus. 
+Basic Flow (Main Flow) 1. The Language Expert selects Approve Submission for the reviewed entry. 
+2. The system records the verification decision and the associated review 
+information. 
+3. The system updates the entry status to Approved. 
+4. The system makes the approved entry available in the verified corpus. 
+Alternative And 
+Exception Flows 
+1. If the approval decision cannot be saved, the system displays an error and does 
+not add the entry to the verified corpus until the decision is successfully recorded. 
+ 
+ 
+UC_15 – Reject Submission 
+ 
+Component Specification 
+Use Case Name & ID UC_15 – Reject Submission 
+Brief Description Allows a Language Expert to reject a reviewed dialect entry that should not be 
+included in the verified corpus. 
+Actors Primary actor: Language Expert. 
+Preconditions The Language Expert is logged in and has completed the review of the selected 
+submission. 
+Postconditions The entry is marked as Rejected and is not displayed in the public verified corpus. 
+Basic Flow (Main Flow) 1. The Language Expert selects Reject Submission for the reviewed entry. 
+2. The system records the verification decision and the associated review 
+information. 
+3. The system updates the entry status to Rejected. 
+4. The system keeps the rejected entry out of the verified corpus. 
+Alternative And 
+Exception Flows 
+1. If the rejection decision cannot be saved, the system displays an error and retains 
+the previous status until the decision is successfully recorded. 
+ 
+ 
+ 
+
+--- PDF PAGE 38 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+36 
+3.6 CLASS DIAGRAM 
+The Class Diagram shows the main classes in the Loghat Kami system and how they are 
+connected. The User class stores user account information, while the LanguageExpert class 
+stores expert information. The DialectEntry  class stores the dialect words, meanings and 
+example sentences submitted by contributors. It is connected to AudioRecording, DialectArea 
+and District to manage audio files and location information. The AIScreeningService checks 
+the submitted text, while A IScreeningResult stores the screening results. The 
+VerificationRecord stores the decisions made by Language Experts. Finally, the 
+VerifiedCorpus stores approved dialect entries that can be accessed by the public. 
+ 
+ 
+ 
+
+--- PDF PAGE 39 ---
+DialectArea
+-areaId: int
+-areaName: String
++listDistricts(): List
+District
+-districtId: int
+-districtName: String
++getDialectArea(): DialectArea
+User
+-userId: int
+-speakerId: String
+-fullName: String
+-email: String
+-passwordHash: String
+-role: String
+-date: Date
++registerAccount(): void
++login(): boolean
++updateProfile(): void
++submitDialectEntry(): DialectEntry
+LanguageExpert
+-expertId: int
+-userId: int
+-age: int
+-spokenDialectSinceChildhood: Boolean
+-eligibilityVerified: Boolean
++reviewSubmission(): void
++listenToRecordings(): void
++editDialectInformation(): void
++approveSubmission(): void
++rejectSubmission(): void
+VerificationRecord
+-verificationId: int
+-reviewedAt: DateTime
+-decision: String
+-expertLabel: String
+-correctionNotes: Text
++recordDecision(): void
++addCorrectionNotes(): void
+DialectEntry
+-entryId: int
+-word: String
+-contextualMeaning: Text
+-exampleSentence: Text
+-wordCategory: String
+-verificationStatus: String
+-submittedAt: DateTime
++createEntry(): void
++updateEntry(): void
++changeVerificationStatus(): void
+VerifiedCorpus
+-corpusId: int
+-lastUpdated: DateTime
++addApprovedEntry(): void
++browseEntries(): List
++searchEntries(keyword): List
++filterEntries(criteria): List
+AIScreeningResult
+-screeningId: int
+-screenedAt: DateTime
+-spellingFlags: Text
+-completenessFlags: Text
+-languageUseFlags: Text
+-meaningSuggestion: Text
+-exampleSentenceSuggestion: Text
++viewSuggestions(): void
+AIScreeningService
++screenText(entry): AIScreeningResult
++checkSpelling(): void
++checkCompleteness(): void
++checkLanguageUse(): void
++suggestMeaningAndExample(): void
+AudioRecording
+-audioId: int
+-audioType: String
+-filePath: String
+-duration: Float
+-uploadedAt: DateTime
++uploadAudio(): void
++playAudio(): void
+containscontains
+11 0..*0..*
+geographical locationgeographical location
+0..*0..*
+11
+expert account profileexpert account profile
+11 0..10..1
+performsperforms
+11 0..*0..*
+submitssubmits
+11
+0..*0..*
+approved entries onlyapproved entries only
+0..10..1 0..*0..*
+review historyreview history
+11
+0..*0..*
+one current textone current text
+screening resultscreening result
+11 0..10..1
+word and sentence audioword and sentence audio
+11
+22
+screens textscreens text
+createscreates
+A registered account
+may contribute entries.
+Expert accounts are
+manually assigned to
+existing user accounts.
+expertId identifies the
+expert profile; userId
+links it to User.
+Eligibility: age 50-60
+and has spoken Kedah
+dialect since childhood.
+verificationStatus
+stores the current
+status. VerificationRecord
+preserves individual
+expert review decisions.
+An entry joins
+VerifiedCorpus only
+after approval.
+expertLabel is retained as proposed;
+confirm its exact meaning with Dr
+before finalising the dataset.
+Text screening only.
+Audio is reviewed by
+experts; no automated
+pronunciation
+assessment. One current
+screening result is
+retained per entry.
+Each complete entry has
+exactly two recordings:
+one WORD recording and
+one EXAMPLE_SENTENCE
+recording.
+
+--- PDF PAGE 40 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+38 
+3.6.1 LIST OF CLASSES 
+The summarises the classes shown in the Loghat Kami class diagram and explains the main 
+purpose of each class. 
+No. Class Name Description 
+1 User 
+Stores registered account information, including user ID, speaker ID, name, email, password 
+hash, role and account date. It supports account registration, login, profile updates and dialect 
+entry submission. 
+2 LanguageExpert 
+Stores the expert profile linked to a registered User account. It contains the expert ID, user 
+ID, age, dialect-speaking background and eligibility verification status. It supports 
+submission review, audio listening, corrections, approval and rejection. 
+3 DialectEntry 
+Represents a Kedah Malay dialect contribution. It stores the dialect word, contextual 
+meaning, example sentence, word category, verification status and submission date.  
+4 DialectArea 
+Stores the available dialect area, such as Loghat Hulu or Loghat Hilir and provides the list of 
+districts associated with the selected area. 
+5 District 
+Stores district information and identifies the dialect area to which each district belongs. A 
+district is associated with dialect entries as their geographical location. 
+6 AudioRecording 
+Stores the audio recording information associated with a dialect entry, including audio type, 
+file path, duration and upload date. It supports audio upload and playback. 
+7 AIScreeningService 
+Represents the system service that performs preliminary screening on submitted text. Its 
+operations check spelling, completeness and language use and suggest improvements to 
+meanings and example sentences. It is a service class rather than a stored data re cord. 
+8 AIScreeningResult 
+Stores the result of the preliminary text screening, including spelling flags, completeness 
+flags, language-use flags and suggestions for contextual meaning and example sentences. 
+9 VerificationRecord 
+Stores the history of expert reviews for a dialect entry, including the review date, decision, 
+expert label and correction notes. 
+10 VerifiedCorpus 
+Represents the collection of expert-approved dialect entries. It supports adding approved 
+entries, browsing, searching and filtering the verified collection. 
+ 
+ 
+
+--- PDF PAGE 41 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+39 
+3.6.2 DESCRIPTION OF CLASSES 
+3.6.2.1 User and LanguageExpert 
+The User class represents registered accounts in Loghat Kami. The role attribute distinguishes 
+Community Contributors from Language Experts. A Community Contributor registers through 
+the system, while Language Expert accounts are assigned manually. The LanguageExpert class 
+stores additional information that ap plies only to experts, such as age and dialect -speaking 
+background. Therefore, an expert is linked to an existing User account rather than being treated 
+as an unrelated account. 
+3.6.2.2 DialectEntry, DialectArea and District 
+The DialectEntry class is the central class for dialect contributions. It stores the submitted word 
+or expression together with its contextual meaning, example sentence, word category, 
+verification status and submission date. DialectArea and District organise the geograph ical 
+selection. A contributor first selects a dialect area and the system then provides the districts 
+associated with that area. Each dialect entry is linked to a district. 
+3.6.2.3 AudioRecording 
+The AudioRecording class represents the pronunciation recordings associated with a dialect 
+entry. The audioType attribute identifies whether a recording is for the word or the example 
+sentence. The file path identifies the stored audio file, while duration and uploadedAt pr ovide 
+basic recording information. 
+3.6.2.4 AIScreeningService and AIScreeningResult 
+AIScreeningService performs preliminary screening on textual information only. It checks 
+spelling, completeness and language use and provides suggestions for contextual meanings and 
+example sentences. AIScreeningResult stores the findings produced by the service. The AI 
+output supports the review process; it does not make the final decision and does not 
+automatically replace the contributor's original dialect wording. 
+3.6.2.5 VerificationRecord 
+ 
+VerificationRecord stores the expert review history for dialect entries. It records when a review 
+takes place, the decision made and any correction notes. This allows the system to retain review 
+information associated with an entry. 
+
+--- PDF PAGE 42 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+40 
+3.6.2.6 VerifiedCorpus 
+ 
+VerifiedCorpus represents the collection of approved dialect entries. Only entries that have 
+been approved by a Language Expert are associated with the verified corpus. Its operations 
+allow the approved collection to be browsed, searched and filtered by Public Users. 
+ 
+3.6.3 CLASS RELATIONSHIPS 
+ 
+The summarises the relationships and multiplicities represented in the class diagram. The 
+multiplicities indicate how many instances of one class may be associated with an instance of 
+another class. 
+Class 1 Class 2 Relationship Multiplicity Description 
+User LanguageExpert 
+Association / expert 
+account profile 
+1 to 0..1 
+A registered User may have no expert 
+profile or one LanguageExpert profile. Each 
+LanguageExpert profile belongs to one User 
+account. 
+User DialectEntry Association / submits 1 to 0..* 
+One User can submit multiple dialect 
+entries. Each dialect entry is submitted by 
+one User account. 
+DialectArea District Association / contains 1 to 0..* 
+One DialectArea can contain multiple 
+District records. Each District belongs to 
+one DialectArea. 
+District DialectEntry 
+Association / 
+geographical location 
+1 to 0..* 
+One District can be associated with multiple 
+dialect entries. Each dialect entry is 
+assigned to one District. 
+DialectEntry AudioRecording 
+Composition / word 
+and sentence audio 
+1 to 2 
+The diagram specifies two recordings for 
+each complete entry: one WORD recording 
+and one EXAMPLE_SENTENCE 
+recording. 
+DialectEntry 
+AIScreeningResul
+t 
+Association / one 
+current text screening 
+result 
+1 to 0..1 
+A dialect entry may have no screening 
+result yet or one current AIScreeningResult. 
+Each result belongs to one dialect entry. 
+
+--- PDF PAGE 43 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+41 
+Class 1 Class 2 Relationship Multiplicity Description 
+AIScreeningSer
+vice 
+DialectEntry 
+Dependency / screens 
+text 
+Service to 
+entry 
+AIScreeningService uses the submitted text 
+of a DialectEntry as the input for 
+preliminary screening. 
+AIScreeningSer
+vice 
+AIScreeningResul
+t 
+Dependency / creates 
+Service to 
+result 
+AIScreeningService produces an 
+AIScreeningResult containing the screening 
+findings and suggestions. 
+LanguageExpert 
+VerificationRecor
+d 
+Association / performs 1 to 0..* 
+One LanguageExpert can perform multiple 
+verification reviews. Each 
+VerificationRecord is associated with one 
+expert. 
+DialectEntry 
+VerificationRecor
+d 
+Association / review 
+history 
+1 to 0..* 
+One dialect entry can have multiple 
+VerificationRecord entries over time. Each 
+record refers to one dialect entry. 
+VerifiedCorpus DialectEntry 
+Aggregation / 
+approved entries only 
+0..1 to 0..* 
+The verified corpus can contain multiple 
+approved dialect entries. A dialect entry is 
+associated with zero or one corpus; it is 
+linked after approval. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PDF PAGE 44 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+42 
+3.6.4 EXPLANATION OF RELATIONSHIPS 
+3.6.4.1 Account and Expert Profile Relationship 
+The User class is connected to LanguageExpert  through an optional one-to-one expert profile 
+relationship. A registered account may submit dialect entries. If the account is assigned the 
+Language Expert role, an associated LanguageExpert profile stores the expert -specific 
+information. This design avoids creating a separate login account for the expert profile. 
+3.6.4.2 Dialect Contribution and Geographical Relationships 
+The User-to-DialectEntry relationship shows that one registered user may submit many dialect 
+entries, while each entry has one submitting user. The DialectArea -to-District relationship 
+organises the available geographical choices. The District-to-DialectEntry relationship records 
+the district associated with each contribution. 
+3.6.4.3 Audio Relationship 
+The class diagram uses composition between DialectEntry and AudioRecording. This indicates 
+that the recordings belong to the related dialect entry. The diagram currently specifies two 
+recordings for each complete entry: one for the dialect word and one for the example sentence. 
+3.6.4.4 AI Screening Relationships 
+AIScreeningService depends on DialectEntry to obtain the textual information for screening 
+and creates an AIScreeningResult. The result is associated with its dialect entry. The diagram 
+shows one current screening result for each entry, while the service remains responsible for the 
+screening operations. 
+3.6.4.5 Expert Verification Relationships 
+LanguageExpert is associated with VerificationRecord because experts perform the reviews. 
+DialectEntry is also associated with VerificationRecord to preserve the review history of each 
+contribution. This means an expert may review many entries and an entry may have multiple 
+review records over time. 
+3.6.4.6 Verified Corpus Relationship 
+VerifiedCorpus is associated with DialectEntry through an aggregation relationship. The 
+corpus contains only approved entries. Before approval, an entry is not linked to the verified 
+corpus. After a Language Expert approves it, the entry becomes eligible t o be included and 
+made available to Public Users. 
+
+--- PDF PAGE 45 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+43 
+3.7 ERD DIAGRAM 
+ 
+The Entity Relationship Diagram (ERD) illustrates the database structure of Loghat Kami and 
+shows how the system stores and connects information related to user accounts, language 
+experts, Kedah Malay dialect entries, geographical areas, audio recordings, AI screening 
+results, verification records and the verified corpus. The ERD contains nine tables. Each table 
+represents a main type of data required by the system. 
+ 
+The diagram uses Primary Keys (PK) to uniquely identify records in each table and Foreign 
+Keys (FK) to connect related records between tables. These keys help maintain the 
+relationships and consistency of the stored information. 
+ 
+
+--- PDF PAGE 46 ---
+DIALECT_AREA
+area_id : int ( PK )
+area_name : string
+DISTRICT
+district_id : int ( PK )
+area_id : int ( FK )
+district_name : string
+USER_ACCOUNT
+user_id : int ( PK )
+speaker_id : string
+full_name : string
+email : string
+password_hash : string
+role : string
+date : date
+VERIFIED_CORPUS
+corpus_id : int ( PK )
+last_updated : datetime
+LANGUAGE_EXPERT
+expert_id : int ( PK )
+user_id : int ( FK )
+age : int
+spoken_dialect_since_childhood : boolean
+eligibility_verified : boolean
+DIALECT_ENTRY
+entry_id : int ( PK )
+user_id : int ( FK )
+district_id : int ( FK )
+corpus_id : int ( FK )
+word : string
+contextual_meaning : text
+example_sentence : text
+word_category : string
+verification_status : string
+submitted_at : datetime
+VERIFICATION_RECORD
+verification_id : int ( PK )
+expert_id : int ( FK )
+entry_id : int ( FK )
+reviewed_at : datetime
+decision : string
+expert_label : string
+correction_notes : text
+AUDIO_RECORDING
+audio_id : int ( PK )
+entry_id : int ( FK )
+audio_type : string
+file_path : string
+duration : float
+uploaded_at : datetime
+AI_SCREENING_RESULT
+screening_id : int ( PK )
+entry_id : int ( FK )
+screened_at : datetime
+spelling_flags : text
+completeness_flags : text
+language_use_flags : text
+meaning_suggestion : text
+example_sentence_suggestion : text
+1
+0..*
+contains
+1
+0..*
+geographical location
+1
+0..*
+submits
+0..1
+0..*
+optional after approval
+1
+0..1
+optional expert profile
+1
+0..*
+performs
+1
+0..*
+review history
+1
+1..*
+two required audio types
+1
+0..1
+one current screening result
+
+--- PDF PAGE 47 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+45 
+3.7.1 DATABASE TABLE DESCRIPTION 
+The summarises the purpose of each database table in Loghat Kami and identifies its Primary 
+Key and Foreign Key fields. 
+No. Table Name Description 
+Primary 
+Key (PK) 
+Foreign Key (FK) 
+1 
+USER_ACCOUN
+T 
+Stores registered account information 
+for Community Contributors and 
+Language Experts, including their login 
+details and account role. 
+user_id None shown 
+2 
+LANGUAGE_EX
+PERT 
+Stores additional information about a 
+Language Expert, including age and 
+dialect-speaking background. 
+expert_id 
+user_id → 
+USER_ACCOUNT.user_id 
+3 
+DIALECT_ARE
+A 
+Stores the available dialect area options, 
+such as Loghat Hulu and Loghat Hilir. 
+area_id None shown 
+4 DISTRICT 
+Stores district information and links 
+each district to its corresponding dialect 
+area. 
+district_id 
+area_id → 
+DIALECT_AREA.area_id 
+5 
+DIALECT_ENTR
+Y 
+Stores dialect contributions, including 
+the word, contextual meaning, example 
+sentence, category, district, contributor 
+and verification status. 
+entry_id 
+user_id → 
+USER_ACCOUNT.user_id; 
+district_id → 
+DISTRICT.district_id; 
+corpus_id → 
+VERIFIED_CORPUS.corpu
+s_id 
+6 
+AUDIO_RECOR
+DING 
+Stores audio file information associated 
+with a dialect entry. The current ERD 
+models WORD and 
+EXAMPLE_SENTENCE recordings 
+for a complete entry. 
+audio_id 
+entry_id → 
+DIALECT_ENTRY.entry_id 
+7 
+AI_SCREENING
+_RESULT 
+Stores the current AI text-screening 
+output, including spelling, 
+completeness and language-use flags 
+and suggestions. 
+screening_i
+d 
+entry_id → 
+DIALECT_ENTRY.entry_id 
+
+--- PDF PAGE 48 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+46 
+No. Table Name Description 
+Primary 
+Key (PK) 
+Foreign Key (FK) 
+8 
+VERIFICATION
+_RECORD 
+Stores expert review history, including 
+the decision, review date, expert label 
+and correction notes. The intended 
+meaning of expert_label should be 
+confirmed with the supervisor. 
+verification
+_id 
+expert_id → 
+LANGUAGE_EXPERT.exp
+ert_id; entry_id → 
+DIALECT_ENTRY.entry_id 
+9 
+VERIFIED_COR
+PUS 
+Represents the collection of expert-
+approved dialect entries and stores its 
+last-updated date. 
+corpus_id None shown 
+ 
+3.7.2 DESCRIPTION OF TABLE ATTRIBUTES 
+Table Name Attributes and Key Fields Description 
+USER_ACCOUNT 
+user_id (int) - PK; speaker_id (string); 
+full_name (string); email (string); 
+password_hash (string); role (string); date 
+(date). 
+The user_id uniquely identifies each 
+registered account. The role field 
+distinguishes Community Contributor and 
+Language Expert accounts. Public Users 
+do not require account records. 
+LANGUAGE_EXP
+ERT 
+expert_id (int) - PK; user_id (int) - FK; age 
+(int); spoken_dialect_since_childhood 
+(boolean); eligibility_verified (boolean). 
+The expert_id identifies the expert profile, 
+while user_id links it to the corresponding 
+registered account. The remaining fields 
+store information used to describe the 
+expert and eligibility. 
+DIALECT_AREA area_id (int) - PK; area_name (string). 
+The area_id identifies each dialect area. 
+The area_name stores the name of the area 
+selected during contribution. 
+DISTRICT 
+district_id (int) - PK; area_id (int) - FK; 
+district_name (string). 
+The district_id identifies each district. The 
+area_id connects the district to its parent 
+dialect area. 
+DIALECT_ENTRY 
+entry_id (int) - PK; user_id (int) - FK; 
+district_id (int) - FK; corpus_id (int) - FK; 
+word (string); contextual_meaning (text); 
+example_sentence (text); word_category 
+(string); verification_status (string); 
+submitted_at (datetime). 
+The entry_id identifies each contribution. 
+The foreign keys connect the entry to its 
+contributor, district and (after approval) 
+verified corpus. The verification_status 
+stores the current status of the submission. 
+
+--- PDF PAGE 49 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+47 
+Table Name Attributes and Key Fields Description 
+AUDIO_RECORDI
+NG 
+audio_id (int) - PK; entry_id (int) - FK; 
+audio_type (string); file_path (string); 
+duration (float); uploaded_at (datetime). 
+The audio_id identifies each recording. 
+The entry_id links the recording to a 
+dialect entry. The audio_type distinguishes 
+WORD and EXAMPLE_SENTENCE 
+recordings. 
+AI_SCREENING_
+RESULT 
+screening_id (int) - PK; entry_id (int) - FK; 
+screened_at (datetime); spelling_flags (text); 
+completeness_flags (text); 
+language_use_flags (text); 
+meaning_suggestion (text); 
+example_sentence_suggestion (text). 
+The screening_id identifies the screening 
+result. The entry_id connects the result to 
+the dialect entry that was screened. The 
+fields store text-screening findings and 
+suggestions. 
+VERIFICATION_R
+ECORD 
+verification_id (int) - PK; expert_id (int) - 
+FK; entry_id (int) - FK; reviewed_at 
+(datetime); decision (string); expert_label 
+(string); correction_notes (text). 
+The verification_id identifies each review 
+record. The foreign keys connect the 
+record to the Language Expert who 
+performed the review and the dialect entry 
+being reviewed. 
+VERIFIED_CORP
+US 
+corpus_id (int) - PK; last_updated (datetime). 
+The corpus_id identifies the verified 
+corpus. The table represents the collection 
+to which approved dialect entries are 
+linked. 
+ 
+3.7.3 TABLE RELATIONSHIPS 
+The relationships in the ERD connect the tables through matching Primary Key and Foreign 
+Key fields. T he lists the relationships and their cardinalities as represented in the Version 3 
+ERD. 
+No. Primary Key → Foreign Key Cardinality Relationship Description 
+1 
+DIALECT_AREA.area_id (PK) → 
+DISTRICT.area_id (FK) 
+One-to-Many (1 : 
+0..*) 
+One dialect area can contain several districts. 
+Each district is associated with one dialect 
+area. 
+2 
+USER_ACCOUNT.user_id (PK) → 
+LANGUAGE_EXPERT.user_id 
+(FK) 
+One-to-Zero-or-One 
+(1 : 0..1) 
+A registered user account may have an expert 
+profile. Each Language Expert profile is 
+linked to one user account. 
+
+--- PDF PAGE 50 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+48 
+No. Primary Key → Foreign Key Cardinality Relationship Description 
+3 
+USER_ACCOUNT.user_id (PK) → 
+DIALECT_ENTRY.user_id (FK) 
+One-to-Many (1 : 
+0..*) 
+One registered account can submit multiple 
+dialect entries. Each dialect entry is 
+submitted by one account. 
+4 
+DISTRICT.district_id (PK) → 
+DIALECT_ENTRY.district_id (FK) 
+One-to-Many (1 : 
+0..*) 
+One district can be associated with multiple 
+dialect entries. Each dialect entry refers to 
+one selected district. 
+5 
+VERIFIED_CORPUS.corpus_id 
+(PK) → 
+DIALECT_ENTRY.corpus_id (FK) 
+One-to-Many; entry 
+link is optional 
+One verified corpus can contain multiple 
+approved entries. A dialect entry is linked to 
+the corpus only after approval; before 
+approval, corpus_id may be empty (NULL). 
+6 
+LANGUAGE_EXPERT.expert_id 
+(PK) → 
+VERIFICATION_RECORD.expert
+_id (FK) 
+One-to-Many (1 : 
+0..*) 
+One Language Expert can create multiple 
+verification records. Each verification record 
+identifies the expert who performed that 
+review. 
+7 
+DIALECT_ENTRY.entry_id (PK) 
+→ 
+VERIFICATION_RECORD.entry_i
+d (FK) 
+One-to-Many (1 : 
+0..*) 
+One dialect entry can have multiple 
+verification records over its review history. 
+Each verification record is linked to one 
+dialect entry. 
+8 
+DIALECT_ENTRY.entry_id (PK) 
+→ AUDIO_RECORDING.entry_id 
+(FK) 
+One-to-Many (1 : 2 
+in the current 
+diagram) 
+Each complete dialect entry is modelled with 
+two audio types: one word recording and one 
+example-sentence recording. Each audio 
+record belongs to one dialect entry. 
+9 
+DIALECT_ENTRY.entry_id (PK) 
+→ 
+AI_SCREENING_RESULT.entry_i
+d (FK) 
+One-to-Zero-or-One 
+(1 : 0..1) 
+A dialect entry can have no screening result 
+while processing is pending, or one current 
+screening result. Each screening result 
+belongs to one dialect entry. 
+ 
+3.7.4 EXPLANATION OF THE MAIN RELATIONSHIPS 
+3.7.4.1 User and Language Expert 
+ 
+The USER_ACCOUNT table stores the login account for registered contributors and experts. 
+When an account belongs to a Language Expert, a related record is stored in 
+LANGUAGE_EXPERT. The user_id foreign key connects the expert profile to the account. 
+
+--- PDF PAGE 51 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+49 
+3.7.4.2 User and Dialect Entry 
+ The USER_ACCOUNT table is connected to DIALECT_ENTRY through user_id. This 
+relationship allows the system to identify which registered contributor submitted each dialect 
+entry. 
+3.7.4.3 Dialect Area and District 
+The DIALECT_AREA table is connected to DISTRICT through area_id. This relationship 
+supports the selection of a dialect area first, followed by districts associated with that area. 
+3.7.4.4 District and Dialect Entry 
+The DISTRICT table is connected to DIALECT_ENTRY through district_id. This allows each 
+submitted dialect entry to retain the district selected by the contributor. 
+3.7.4.5 Dialect Entry and Verified Corpus 
+ The DIALECT_ENTRY table contains corpus_id as a foreign key. This field is optional until 
+an expert approves the entry. Approved entries can then be associated with the 
+VERIFIED_CORPUS table. 
+3.7.4.6 Dialect Entry and Audio Recording 
+The AUDIO_RECORDING table uses entry_id to identify the dialect entry to which each 
+recording belongs. The audio_type field distinguishes the word recording from the example -
+sentence recording. 
+3.7.4.7 Dialect Entry and AI Screening Result 
+The AI_SCREENING_RESULT table uses entry_id  to connect the screening output to the 
+dialect entry. The screening is limited to textual information; audio pronunciation is reviewed 
+by Language Experts rather than assessed automatically. 
+3.7.4.8 Language Expert, Dialect Entry and Verification Record 
+The VERIFICATION_RECORD table contains expert_id and entry_id as foreign keys. 
+Together, they identify which expert reviewed which dialect entry. Multiple records can 
+preserve the review history and decisions for an entry. 
+ 
+3.7.5 PRIMARY KEY AND FOREIGN KEY SUMMARY 
+A Primary Key (PK) is a field that uniquely identifies each record in its own table. A Foreign 
+Key (FK) is a field that refers to a key in another table and establishes a relationship between 
+the two tables. In the Loghat Kami ERD, the PK identifies the re cord being stored, while the 
+
+--- PDF PAGE 52 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+50 
+FK connects related information such as an account and its submissions, a dialect area and its 
+districts, or a dialect entry and its review records. 
+The USER_ACCOUNT and VERIFIED_CORPUS tables do not show foreign keys in the 
+current ERD. The other tables use foreign keys to connect their records to the related parent 
+tables. 
+ 
+ 
+
+--- PDF PAGE 53 ---
+[ Voices of the North : An AI -[Voices of the North : An AI -Assisted Crowdsourcing System For Documenting 
+Kedah Malay Dialect] Requirements Specification 
+ 
+51 
+ 
+I hereby declare that this submission is my own work  and to the best of my knowledge it 
+contains no materials previously published or written by another. 
+ 
+ 
+ 
+ 
+  
+Student’s Signature  Date 
+ 
+ 
+ Approve without modification   
+ Approve with modification   
+ Reject 
+ 
+Remark: 
+___________________________________________________________________ 
+___________________________________________________________________ 
+___________________________________________________________________ 
+___________________________________________________________________ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+Lecturer’s Signature & Stamp  Date 
+ 
+ 
+Declaration  
+Supervisor’s Approval  
+2/10/2026 
+2/10/2026 
