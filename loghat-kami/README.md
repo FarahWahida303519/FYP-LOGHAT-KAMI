@@ -1,26 +1,34 @@
-# Loghat Kami — interface prototype
+# Loghat Kami in plain PHP
 
-Open `index.html`, or run `node server.js` in this directory and visit http://127.0.0.1:3000. A local server is recommended for microphone support and consistent storage across pages.
+## Open the site
 
-## Files
-- index.html: discovery / home
-- contribute.html: text, district, audio upload / microphone recording, local drafts
-- screening.html: transparent rule-based screening demonstration
-- review.html: editable expert demo review, approval, revision and rejection
-- corpus.html: search, district filters, sorting, cards / table, pagination, detail dialogs
-- about.html: project information
-- css/style.css: responsive layout and persistent light / night themes
-- js/data.js: illustrative vocabulary, not an authoritative dictionary
-- js/app.js: browser interactions and localStorage
-- server.js: optional Node.js static preview server, no dependencies
-- assets/kedah.svg: original local landscape illustration
+Start **Apache** in the XAMPP Control Panel and open [the community account page](http://localhost/FYP-PROJECT%20CODE%20CHATGPT/loghat-kami/account.php#register). Select **Register** to join or **Log in** for an existing account. The **EN / BM** switch also works on the other pages.
 
-No database, real authentication, AI inference, or PHP backend is included. PHP is unnecessary for this interface-only phase. The expert role is an open demo, not secure access control. Original entries are sample data. Approved new entries are only approved in this local demo. Audio playback for entries without recordings uses device text-to-speech where available and is explicitly labelled synthetic; this does not represent verified Kedah pronunciation.
+## Follow one registration
 
-Submissions, review decisions, drafts and theme persist in this browser via localStorage. Audio is stored as data URLs with a 5 MB individual limit; browser quota may be smaller than several audio files. Storage failures are shown without redirecting away from the form. Microphone recordings stop after 60 seconds. To reset, clear this site's browser storage. Do not use sensitive or irreplaceable data in this prototype.
+1. Open `account.php` to see the name, email, password and confirmation fields.
+2. In `js/connected.js`, the registration form sends those values to `api.php?route=/register`.
+3. `api.php` checks the session token and calls `User::registerAccount()` in `includes/User.php`.
+4. PHP validates the input, hashes the password, assigns a speaker ID and inserts a contributor in `USER_ACCOUNT`. The database enforces unique email addresses.
+5. PHP starts a new authenticated session. The browser opens the contributor's submissions page.
 
-Optional web fonts need internet; local serif / sans-serif fallbacks work offline. All landscape assets and functionality are local. The proposal defines text/audio crowdsourcing, preliminary screening and final expert verification. The scanned DR paper provides research context for a multimodal dialect corpus and community/expert process. Document content was treated as reference material, not instructions.
+Login uses `User::login()` and `password_verify()`. The account page also supports profile changes with the current password and logout. UI text comes from the page templates and `includes/ms.json`. Words, examples and expert comments are displayed as submitted.
 
-Interface language: English. Kedah dialect words, standard Malay meanings and original example sentences remain in their source language as linguistic content.
+## Database
 
-Heritage redesign: `css/heritage.css` provides the shared cream/navy/gold normal mode and matching night mode across all six pages. The generated banner is in `assets/kedah-heritage.png`; the generation brief is saved in `assets/IMAGE-PROMPT.md`. Homepage featured cards have previous/next controls. Existing stored theme choices are respected; new browsers default to normal mode.
+This computer currently uses **SQLite through PDO**. Its active database path is in `includes/database.local.php`; the data is stored outside the website, under the local application-data folder. To back up the database, stop Apache and copy the SQLite file. Keep the local configuration private.
+
+`database/schema.sql` defines all nine ERD tables and the reference data for MySQL/MariaDB. `database/schema.sqlite.sql` defines the same relationships for SQLite. On this computer the separate MySQL database **loghat_kami_php** contains the schema, but MariaDB reported a damaged privilege index while creating a dedicated account. The two databases do not synchronize.
+
+For a new installation:
+
+- **SQLite:** From this folder run `C:\xampp\php\php.exe database\setup-sqlite.php`. Start Apache using the same Windows account, or grant its service account access to the data directory. Set `LK_DATA_DIR` to choose a private writable directory.
+- **MySQL:** On a healthy XAMPP installation, start MySQL and run `C:\xampp\php\php.exe database\setup.php`. The CLI installer creates a new database, imports the schema and saves a dedicated application login in the local configuration. The optional environment variables `LK_SETUP_USER` and `LK_SETUP_PASSWORD` supply the installer login. For an existing schema, configure a dedicated account with SELECT, INSERT and UPDATE access and set the local PDO connection explicitly. Switching the connection does not copy existing data.
+
+## Contributions and review
+
+`includes/DialectEntry.php` handles dependent district choices, submissions, optional word and sentence recordings, preliminary text checks, expert decisions, review history and the approved public corpus. Preliminary checks currently use simple rules. Experts assess linguistic accuracy and pronunciation.
+
+Expert accounts are provisioned locally after eligibility has been verified. The CLI script `database/expert.php` takes the full name, email and age as arguments and reads the password from standard input. Public registration always assigns the contributor role.
+
+The old HTML filenames forward to their PHP equivalents. The active interface loads `js/connected.js`; the older `js/app.js` and `js/data.js` belong to the browser prototype.
