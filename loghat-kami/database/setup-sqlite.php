@@ -14,6 +14,9 @@ try {
     $settings = ['dsn'=>'sqlite:'.$path,'user'=>null,'password'=>null,'storage'=>$dir];
     $db->commit();
     if (!file_put_contents($config,"<?php\nreturn ".var_export($settings,true).";\n",LOCK_EX)) throw new RuntimeException('Cannot write local configuration.');
+    require __DIR__.'/upgrade-expert.php';
+    require __DIR__.'/upgrade-contributor.php';
+    require __DIR__.'/upgrade-account.php';
     echo "Plain PHP database ready.\n";
 } catch (Throwable $e) {
     fwrite(STDERR, "SQLite setup stopped: ".$e->getMessage()."\n"); exit(1);

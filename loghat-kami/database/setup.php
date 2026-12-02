@@ -12,10 +12,10 @@ try {
     $password = bin2hex(random_bytes(24));
     $user = 'lk_'.bin2hex(random_bytes(5));
     $db->exec("CREATE USER '$user'@'localhost' IDENTIFIED BY '$password'");
-    $db->exec("GRANT SELECT, INSERT, UPDATE ON loghat_kami_php.* TO '$user'@'localhost'");
+    $db->exec("GRANT SELECT, INSERT, UPDATE, DELETE ON loghat_kami_php.* TO '$user'@'localhost'");
     $settings = ['dsn'=>'mysql:host=localhost;dbname=loghat_kami_php;charset=utf8mb4','user'=>$user,'password'=>$password];
     if (file_put_contents($config,"<?php\nreturn ".var_export($settings,true).";\n",LOCK_EX) === false) throw new RuntimeException('Cannot save database configuration.');
-    echo "Loghat Kami is ready. Nine tables created.\n";
+    echo "Loghat Kami is ready. Core and expert workspace tables created.\n";
 } catch (Throwable $e) {
     fwrite(STDERR,"Setup stopped: ".$e->getMessage()."\n"); exit(1);
 }

@@ -1,0 +1,2 @@
+<?php require_once __DIR__.'/site-ui.php'; ?>
+<footer class="site-footer <?= (isset($views,$view,$me) || isset($memberViews,$memberView,$memberUser))?'workspace-footer':'' ?>"><div class="site-footer-inner"><?= siteBrand() ?><nav aria-label="<?= tr('Footer navigation') ?>"><a href="corpus.php"><?= tr('Corpus') ?></a><a href="contribute.php"><?= tr('Contribute') ?></a><a href="about.php"><?= tr('About Us') ?></a></nav><span><?= tr('Loghat Kami FYP · 2026') ?><small><?= tr('From Kedah, for generations to come.') ?></small></span></div></footer>

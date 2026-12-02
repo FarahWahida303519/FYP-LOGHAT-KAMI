@@ -22,26 +22,13 @@ require __DIR__.'/includes/bootstrap.php';
     <script>
     window.loghatMessages = <?= json_encode(messages(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     </script>
-    <script src="js/connected.js" defer></script>
+    <script src="js/connected.js?v=20261203-3" defer></script>
+<?php require __DIR__.'/includes/site-head.php'; ?>
+<link rel="stylesheet" href="css/home-page.css?v=2">
 </head>
 
 <body><a class="skip" href="#main"><?= tr('Skip to content') ?></a>
-    <header><a class="brand" href="index.php"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 50 60"
-                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M25 55V9M25 55Q4 42 6 22M25 55Q46 42 44 22M25 55Q9 28 15 11M25 55Q41 28 35 11"
-                        stroke="currentColor" stroke-width="2" />
-                    <path
-                        d="M25 5Q13 17 25 27Q37 17 25 5M14 13Q4 24 18 32Q24 22 14 13M36 13Q46 24 32 32Q26 22 36 13M5 26Q1 39 18 43Q18 32 5 26M45 26Q49 39 32 43Q32 32 45 26M5 42Q9 54 23 55Q19 44 5 42M45 42Q41 54 27 55Q31 44 45 42"
-                        fill="currentColor" />
-                </svg></span><span>Loghat Kami<small><?= tr('OUR WORDS, OUR LIVING HERITAGE') ?></small></span></a>
-        <nav aria-label="<?= tr('Main navigation') ?>"><a href="index.php" aria-current="page"><?= tr('Home') ?></a><a
-                href="corpus.php"><?= tr('Corpus') ?></a><a href="contribute.php"><?= tr('Contribute') ?></a><a
-                href="about.php"><?= tr('About Us') ?></a></nav>
-        <div class="nav-actions"><?php require __DIR__.'/includes/language-switch.php'; ?><button id="theme"
-                class="icon-button" aria-label="<?= tr('Toggle colour theme') ?>">☀</button><button id="profile"
-                class="outline"><?= tr('Account') ?></button><a class="button gold small"
-                href="contribute.php"><?= tr('+ Contribute') ?></a></div>
-    </header>
+    <?php require __DIR__.'/includes/site-header.php'; ?>
     <main id="main" class="home-page">
         <section class="hero">
             <img class="hero-image" src="assets/kedah-heritage.png"
@@ -49,7 +36,7 @@ require __DIR__.'/includes/bootstrap.php';
                 width="2172" height="724" fetchpriority="high">
             <div class="hero-content">
                 <h1>Loghat Kami</h1>
-                <h2><?= tr('Documenting, preserving and') ?><br><?= tr('celebrating the Kedah Malay dialect') ?></h2>
+                <h2><?= tr('Documenting, preserving and') ?><br> <?= tr('celebrating the Kedah Malay dialect') ?></h2>
                 <p><?= tr('A community platform to collect, document and celebrate the richness of our dialect for generations to come.') ?>
                 </p>
                 <form class="search hero-search" action="corpus.php"><span aria-hidden="true">⌕</span><input name="q"
@@ -126,18 +113,7 @@ require __DIR__.'/includes/bootstrap.php';
             </section>
         </div>
     </main>
-    <footer><a class="brand" href="index.php"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 50 60"
-                    fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M25 55V9M25 55Q4 42 6 22M25 55Q46 42 44 22M25 55Q9 28 15 11M25 55Q41 28 35 11"
-                        stroke="currentColor" stroke-width="2" />
-                    <path
-                        d="M25 5Q13 17 25 27Q37 17 25 5M14 13Q4 24 18 32Q24 22 14 13M36 13Q46 24 32 32Q26 22 36 13M5 26Q1 39 18 43Q18 32 5 26M45 26Q49 39 32 43Q32 32 45 26M5 42Q9 54 23 55Q19 44 5 42M45 42Q41 54 27 55Q31 44 45 42"
-                        fill="currentColor" />
-                </svg></span><span>Loghat Kami<small><?= tr('LOCAL VOICES, SHARED HERITAGE') ?></small></span></a>
-        <nav class="footer-nav" aria-label="<?= tr('Footer navigation') ?>"><a href="index.php"><?= tr('Home') ?></a><a
-                href="corpus.php"><?= tr('Corpus') ?></a><a href="contribute.php"><?= tr('Contribute') ?></a><a
-                href="about.php"><?= tr('About') ?></a></nav><span><?= tr('Loghat Kami FYP · 2026') ?></span>
-    </footer>
+    <?php require __DIR__.'/includes/site-footer.php'; ?>
     <dialog id="detail"><button class="dialog-close icon-button" aria-label="<?= tr('Close') ?>">✕</button>
         <div id="detail-content"></div>
     </dialog>

@@ -17,6 +17,9 @@ final class DialectEntry {
 
     private static function present(array $row, bool $private): array {
         $id = $row['entry_id'];
+        $saved=!empty($_SESSION['user_id']) ? query('SELECT is_favorite FROM SAVED_WORD WHERE user_id=? AND entry_id=?',[$_SESSION['user_id'],$id])->fetch() : false;
+        $row['is_saved']=(bool)$saved;
+        $row['is_favorite']=$saved && (bool)$saved['is_favorite'];
         unset($row['user_id'], $row['corpus_id']);
         $row['recordings'] = query('SELECT audio_id,audio_type FROM AUDIO_RECORDING WHERE entry_id=?',[$id])->fetchAll();
         foreach ($row['recordings'] as &$audio) $audio['url'] = 'api.php?route=/audio/'.$audio['audio_id'];
@@ -144,7 +147,7 @@ final class LanguageExpert {
     public static function reviewSubmission(int $entryId,array $data): array {
         $expert = expertId();
         $decision = $data['decision'] ?? null;
-        if (!in_array($decision,['approved','rejected'],true)) reject('Please check the details you entered.');
+        if (!in_array($decision,['approved','rejected','clarification'],true)) reject('Please check the details you entered.');
         $reason = textField($data,'reason',1500);
         $after = DialectEntry::wording($data);
         $db=database();
@@ -161,6 +164,7 @@ final class LanguageExpert {
             query('INSERT INTO VERIFICATION_RECORD (entry_id,expert_id,reviewed_at,decision,correction_notes) VALUES (?,?,CURRENT_TIMESTAMP,?,?)',
                 [$entryId,$expert,$decision,json_encode(['reason'=>$reason,'before'=>$before,'after'=>$after],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
             query('UPDATE VERIFIED_CORPUS SET last_updated=CURRENT_TIMESTAMP WHERE corpus_id=1');
+            query('DELETE FROM EXPERT_DRAFT WHERE expert_id=? AND entry_id=?',[$expert,$entryId]);
             $db->commit();
             return ['saved'=>true];
         } catch(Throwable $e) { $db->rollBack(); throw $e; }

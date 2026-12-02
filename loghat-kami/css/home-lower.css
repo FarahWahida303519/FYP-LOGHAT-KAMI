@@ -631,4 +631,11 @@ html[data-theme="dark"] .home-lower {
     .home-lower * {
         transition: none!important
     }
-}
+}/* Shared heritage statistics, inspired by the Kedah songket reference. */
+.home-lower #home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;transform:translateY(-1px);border:2px solid #ba9b4e;border-radius:24px;overflow:hidden;background-color:#103e3c;background-image:linear-gradient(110deg,#062e2cbf,#103e3c99),var(--songket);background-size:auto,40px 40px;box-shadow:0 16px 35px #061e2926}
+.home-lower #home-stats .stat{display:flex;align-items:flex-start;gap:16px;min-height:178px;padding:30px 24px;background:transparent;border:0!important;border-right:1px dashed #c3a65966!important;border-radius:0;box-shadow:none}
+.home-lower #home-stats .stat:last-child{border-right:0!important}.home-lower #home-stats .stat:after{opacity:.13}
+.home-lower #home-stats .stat-icon{flex:0 0 54px;width:54px;height:54px;background:#142f39;color:#e5bc60;border:1px solid #e5bc6055;border-radius:50%}.home-lower #home-stats .stat-icon svg{width:32px;height:32px}.home-lower #home-stats .stat:nth-child(2) .stat-icon,.home-lower #home-stats .stat:nth-child(3) .stat-icon{background:#e8edda;color:#16775f}
+.home-lower #home-stats strong{display:block;font:600 46px/1.1 Georgia,serif;color:#e9ca78;margin-bottom:8px}.home-lower #home-stats .stat-title{font:600 14px/1.4 system-ui,sans-serif;color:#fff9de}.home-lower #home-stats small{display:block;margin-top:5px;max-width:205px;font:13px/1.5 Georgia,serif;color:#d8e4cd}
+@media(max-width:1100px){.home-lower #home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-lower #home-stats .stat:nth-child(2){border-right:0!important}.home-lower #home-stats .stat:nth-child(-n+2){border-bottom:1px dashed #c3a65966!important}}
+@media(max-width:540px){.home-lower #home-stats{grid-template-columns:1fr;border-radius:18px}.home-lower #home-stats .stat{min-height:140px;padding:22px;border-right:0!important}.home-lower #home-stats .stat:not(:last-child){border-bottom:1px dashed #c3a65966!important}.home-lower #home-stats strong{font-size:38px}}

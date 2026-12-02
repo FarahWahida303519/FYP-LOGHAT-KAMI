@@ -1,0 +1,40 @@
+/* Shared landscape introduction for internal pages. The public homepage is deliberately excluded. */
+body .internal-banner{--banner-wash:linear-gradient(90deg,#fffffffc 0%,#fffffff5 38%,#ffffffb3 64%,#ffffff08 100%);position:relative;isolation:isolate;min-height:230px;padding:32px 36px!important;margin:0 0 26px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background-color:var(--surface);background-image:var(--banner-wash),url('../assets/kedah-heritage.png');background-position:center,center 58%;background-size:cover;box-shadow:none;color:var(--text)}
+body .internal-banner:before,body .internal-banner:after{display:none}
+body .internal-banner .eyebrow,body .internal-banner .auth-story-label{display:flex;align-items:center;gap:8px;margin:0 0 15px;font:600 9px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
+body .internal-banner h1{font:600 clamp(32px,3.3vw,52px)/1.16 'Playfair Display',Georgia,serif;letter-spacing:-.8px;color:var(--text);max-width:760px;margin:0 0 15px}
+body .internal-banner h1 em{font-weight:500;color:var(--gold)}
+body .internal-banner p{font:400 12px/1.85 'DM Sans',Arial,sans-serif;color:var(--muted);max-width:690px;margin:0;background:none}
+body .page-heading.internal-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px}
+body .page-heading.internal-banner>div:first-child{min-width:0}
+body .page-heading.internal-banner>div:first-child p{max-width:650px}
+body .page-heading.internal-banner>.primary-button,body .page-heading.internal-banner>.secondary-button,body .page-heading.internal-banner>button,body .page-heading.internal-banner>.status,body .page-heading.internal-banner>.soft-badge,body .page-heading.internal-banner>.entry-navigation{position:relative;align-self:end;justify-self:end;z-index:1}
+body .page-heading.internal-banner h1 svg{width:27px;height:27px;flex-shrink:0}
+body .account-management .account-management-heading.internal-banner{padding:32px 36px;min-height:230px;margin-bottom:27px}
+body .page-intro.internal-banner h1{max-width:900px}
+body .page-intro.internal-banner p{max-width:800px}
+body .corpus-hero.internal-banner{display:block;min-height:250px}
+body .corpus-hero.internal-banner .corpus-hero-text{padding:0;max-width:71%}
+body .corpus-hero.internal-banner .corpus-hero-text h1{max-width:650px}
+body .corpus-hero.internal-banner .corpus-landscape{display:none}
+body .internal-banner .corpus-assurance{margin-top:18px;font-size:10px;color:var(--green)}
+body .member-welcome.internal-banner{display:block;min-height:245px}
+body .member-welcome.internal-banner>div:first-child{padding:0;max-width:75%}
+body .member-welcome.internal-banner .member-welcome-art{display:none}
+body .member-welcome.internal-banner .primary-button{margin-top:19px}
+/* Authentication keeps the same banner above a comfortable, centred form. */
+body .auth-shell.account-shell,body .auth-shell.expert-auth-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:visible;border:0;box-shadow:none;background:transparent;min-height:0}
+body .auth-shell .auth-story.internal-banner{display:block;min-height:245px;padding:32px 36px!important;width:100%;margin-bottom:24px;border-radius:17px}
+body .auth-story.internal-banner .auth-story-top{max-width:78%}
+body .auth-story.internal-banner h1{font-size:clamp(33px,3.2vw,49px);line-height:1.18;margin:0 0 14px;max-width:740px}
+body .auth-story.internal-banner h1 br{display:none}
+body .auth-story.internal-banner h1 em{display:block}
+body .auth-story.internal-banner .auth-story-top>p{max-width:610px;font-size:12px;color:var(--muted)}
+body .auth-story.internal-banner .auth-story-bottom{display:none}
+body .auth-shell .account-content.auth-form-card,body .auth-shell .expert-login-card{width:min(650px,100%);max-width:650px;justify-self:center;padding:30px 36px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 10px 30px #80653106;margin:0}
+html[data-theme=dark] body .internal-banner{--banner-wash:linear-gradient(90deg,#132338fc 0%,#132338f5 38%,#132338bd 64%,#13233835 100%)}
+@media(min-width:1600px){body .page-intro.internal-banner{padding:36px 40px!important;min-height:260px}body .page-intro.internal-banner h1{font-size:55px}}
+@media(max-width:1100px){body .internal-banner{padding:28px!important;min-height:220px}body .internal-banner h1{font-size:37px}body .page-heading.internal-banner{grid-template-columns:minmax(0,1fr);gap:20px}body .page-heading.internal-banner>.primary-button,body .page-heading.internal-banner>.secondary-button,body .page-heading.internal-banner>button,body .page-heading.internal-banner>.status,body .page-heading.internal-banner>.soft-badge,body .page-heading.internal-banner>.entry-navigation{justify-self:start;align-self:auto}body .internal-banner p{max-width:80%}body .corpus-hero.internal-banner .corpus-hero-text{max-width:85%}body .auth-story.internal-banner .auth-story-top{max-width:85%}body .member-welcome.internal-banner>div:first-child{max-width:85%}}
+@media(max-width:720px){body .internal-banner{--banner-wash:linear-gradient(90deg,#fffffff7 0%,#ffffffe8 50%,#ffffffb8 100%);padding:25px 23px!important;border-radius:14px;min-height:205px;margin-bottom:21px;background-position:center,70% center}body .internal-banner h1{font-size:30px;letter-spacing:-.5px;line-height:1.2;margin-bottom:13px}body .internal-banner .eyebrow,body .internal-banner .auth-story-label{font-size:7px;letter-spacing:1.5px;margin-bottom:13px}body .internal-banner p{font-size:11px;line-height:1.8;max-width:100%}body .page-heading.internal-banner{gap:18px}body .page-heading.internal-banner h1 svg{width:22px;height:22px}body .account-management .account-management-heading.internal-banner{min-height:205px;padding:25px 23px!important;margin-bottom:21px}body .corpus-hero.internal-banner{min-height:220px}body .corpus-hero.internal-banner .corpus-hero-text{max-width:100%}body .corpus-hero.internal-banner .corpus-hero-text h1{font-size:32px}body .internal-banner .corpus-assurance{font-size:9px;margin-top:17px}body .auth-shell .auth-story.internal-banner{padding:25px 23px!important;min-height:220px;margin-bottom:20px}body .auth-story.internal-banner .auth-story-top{max-width:100%}body .auth-story.internal-banner h1{font-size:32px}body .auth-story.internal-banner .auth-story-top>p{font-size:11px}body .auth-shell .account-content.auth-form-card,body .auth-shell .expert-login-card{padding:25px 23px;border-radius:14px}body .member-welcome.internal-banner>div:first-child{max-width:100%}body .member-welcome.internal-banner{min-height:230px}html[data-theme=dark] body .internal-banner{--banner-wash:linear-gradient(90deg,#132338f7 0%,#132338eb 50%,#132338c7 100%)}}
+body .page-heading.internal-banner h1{font-size:clamp(32px,3vw,46px)}
+@media(max-width:720px){body .page-heading.internal-banner h1{font-size:30px}}

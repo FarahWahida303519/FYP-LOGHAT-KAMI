@@ -2,6 +2,9 @@ CREATE TABLE `USER_ACCOUNT` (
   `user_id` INTEGER PRIMARY KEY,
   `speaker_id` VARCHAR(255) NOT NULL,
   `full_name` VARCHAR(255) NOT NULL,
+  `username` VARCHAR(30) NULL,
+  `avatar_file` VARCHAR(80) NULL,
+  `auth_version` INTEGER NOT NULL DEFAULT 1,
   `email` VARCHAR(255) COLLATE NOCASE NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
   `role` VARCHAR(30) NOT NULL DEFAULT 'contributor',
@@ -102,3 +105,7 @@ INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Pendang');
 INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Yan');
 INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Kuala Muda');
 
+
+CREATE UNIQUE INDEX user_account_username_unique ON USER_ACCOUNT(username);
+
+CREATE TABLE USER_PROFILE_PHOTO (user_id INTEGER NOT NULL PRIMARY KEY,mime VARCHAR(40) NOT NULL,image_data BLOB NOT NULL,version VARCHAR(32) NOT NULL,updated_at DATETIME NOT NULL,FOREIGN KEY (user_id) REFERENCES USER_ACCOUNT(user_id));

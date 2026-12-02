@@ -7,6 +7,9 @@ CREATE TABLE `USER_ACCOUNT` (
   `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `speaker_id` VARCHAR(255) NOT NULL,
   `full_name` VARCHAR(255) NOT NULL,
+  `username` VARCHAR(30) NULL,
+  `avatar_file` VARCHAR(80) NULL,
+  `auth_version` INTEGER NOT NULL DEFAULT 1,
   `email` VARCHAR(255) NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
   `role` VARCHAR(30) NOT NULL DEFAULT 'contributor',
@@ -108,3 +111,39 @@ INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Pendang');
 INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Yan');
 INSERT INTO `DISTRICT` (`area_id`,`district_name`) VALUES (2,'Kuala Muda');
 
+
+-- Expert workspace extensions: categories and private review drafts.
+CREATE TABLE EXPERT_CATEGORY (
+ category_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL UNIQUE, description VARCHAR(500) NOT NULL,
+ icon VARCHAR(30) NOT NULL, active INTEGER NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE EXPERT_DRAFT (
+ expert_id INT UNSIGNED NOT NULL, entry_id INT UNSIGNED NOT NULL,
+ payload TEXT NOT NULL, updated_at DATETIME NOT NULL,
+ PRIMARY KEY (expert_id,entry_id),
+ FOREIGN KEY (expert_id) REFERENCES LANGUAGE_EXPERT(expert_id),
+ FOREIGN KEY (entry_id) REFERENCES DIALECT_ENTRY(entry_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO EXPERT_CATEGORY (name,description,icon) VALUES
+ ('Noun','People, places, objects and concepts','box'),
+ ('Verb','Actions and activities','activity'),
+ ('Adjective','Descriptions and characteristics','tag'),
+ ('Adverb','Manner, time and frequency','clock'),
+ ('Pronoun','Words that replace a noun','users'),
+ ('Expression','Idioms and everyday expressions','message'),
+ ('Interjection','Emotion and exclamation','alert'),
+ ('Others','Other word forms','layers');
+
+-- Private saved collections; no copy of the original dialect entry is stored.
+CREATE TABLE SAVED_WORD (
+ user_id INT UNSIGNED NOT NULL, entry_id INT UNSIGNED NOT NULL,
+ saved_at DATETIME NOT NULL, is_favorite INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY (user_id,entry_id),
+ FOREIGN KEY (user_id) REFERENCES USER_ACCOUNT(user_id),
+ FOREIGN KEY (entry_id) REFERENCES DIALECT_ENTRY(entry_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE UNIQUE INDEX user_account_username_unique ON USER_ACCOUNT(username);
+
+CREATE TABLE USER_PROFILE_PHOTO (user_id INT UNSIGNED NOT NULL PRIMARY KEY,mime VARCHAR(40) NOT NULL,image_data LONGBLOB NOT NULL,version VARCHAR(32) NOT NULL,updated_at DATETIME NOT NULL,FOREIGN KEY (user_id) REFERENCES USER_ACCOUNT(user_id));

@@ -86,3 +86,11 @@ function expertId(): int {
     if (!$id) reject('Use an assigned expert account.', 403);
     return (int) $id;
 }
+
+// Password changes invalidate older authenticated sessions on their next request.
+if(!empty($_SESSION['user_id']) && PHP_SAPI!=='cli'){
+    $sessionVersion=query('SELECT auth_version FROM USER_ACCOUNT WHERE user_id=?',[$_SESSION['user_id']])->fetchColumn();
+    if(!$sessionVersion || (int)$sessionVersion!==(int)($_SESSION['auth_version'] ?? 1)){
+        $_SESSION=['csrf'=>bin2hex(random_bytes(32))];session_regenerate_id(true);
+    }
+}
