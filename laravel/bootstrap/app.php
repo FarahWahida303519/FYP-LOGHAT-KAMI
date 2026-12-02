@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\ExpertOnly;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SetLanguage;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['expert' => ExpertOnly::class]);
-        $middleware->web(append: [SecurityHeaders::class]);
+        $middleware->web(append: [SetLanguage::class, SecurityHeaders::class]);
         $middleware->redirectGuestsTo('/account.html#login');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

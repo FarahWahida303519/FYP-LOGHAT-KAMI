@@ -24,7 +24,7 @@ class ReviewController extends Controller
         DB::transaction(function () use ($r, $entry, $data) {
             $locked = DialectEntry::whereKey($entry->entry_id)->lockForUpdate()->firstOrFail();
             $latest = (int) $locked->reviews()->max('verification_id');
-            abort_if($latest !== (int) $data['expected_review_id'], 409, 'Another review was saved. Reload before making a decision.');
+            abort_if($latest !== (int) $data['expected_review_id'], 409, __('Another review was saved. Reload before making a decision.'));
             $fields = ['word', 'contextual_meaning', 'example_sentence', 'word_category'];
             $before = $locked->only($fields);
             $locked->fill(collect($data)->only($fields)->all());

@@ -35,7 +35,7 @@ class AccountController extends Controller
     {
         $data = $r->validate(['email' => 'required|email', 'password' => 'required|string']);
         if (! Auth::attempt(['email' => Str::lower($data['email']), 'password' => $data['password']])) {
-            throw ValidationException::withMessages(['email' => 'The email or password is incorrect.']);
+            throw ValidationException::withMessages(['email' => __('The email or password is incorrect.')]);
         }
         $r->session()->regenerate();
 
